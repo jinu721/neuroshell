@@ -290,3 +290,11 @@ class PluginManager:
     def __contains__(self, plugin_name: str) -> bool:
         """Support 'name in plugin_manager' membership test."""
         return plugin_name in self.plugins
+
+    def describe(self) -> dict:
+        """Return a summary dict of plugin dir and all loaded plugin names."""
+        return {
+            "plugin_dir": str(self.plugin_dir),
+            "loaded":     self.list_loaded(),
+            "count":      len(self.plugins),
+        }
