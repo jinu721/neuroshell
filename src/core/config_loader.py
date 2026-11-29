@@ -340,3 +340,9 @@ class ConfigLoader:
                     f"got {type(self._config[key]).__name__}"
                 )
         return errors
+
+    def get_or_set(self, key: str, default) -> any:
+        """Return config value if present, otherwise set and return default."""
+        if key not in self._config:
+            self._config[key] = default
+        return self._config[key]
