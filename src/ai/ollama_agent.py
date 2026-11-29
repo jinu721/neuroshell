@@ -295,3 +295,7 @@ class OllamaAgent:
     def clear_context(self) -> None:
         """Reset the shell context info without clearing conversation history."""
         self.context_info = {}
+
+    def has_history(self) -> bool:
+        """Return True if there is any conversation history beyond system prompt."""
+        return len(self.messages) > 1
