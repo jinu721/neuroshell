@@ -291,3 +291,7 @@ class OllamaAgent:
         return (f"OllamaAgent(model={self.model!r}, "
                 f"messages={len(self.messages)}, "
                 f"context_keys={list(self.context_info.keys())})")
+
+    def clear_context(self) -> None:
+        """Reset the shell context info without clearing conversation history."""
+        self.context_info = {}
