@@ -295,3 +295,8 @@ class CommandProcessor:
             os.chdir(path)
             return True
         return False
+
+    def current_dir(self) -> str:
+        """Return the current working directory."""
+        import os
+        return os.getcwd()
