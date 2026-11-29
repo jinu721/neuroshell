@@ -351,3 +351,7 @@ class NeuralPredictionEngine:
         from difflib import get_close_matches
         all_cmds = list(self._unigrams.keys())
         return get_close_matches(bad_cmd, all_cmds, n=5, cutoff=0.6)
+
+    def get_prefix_matches(self, prefix: str, limit: int = 10) -> list:
+        """Return all known commands that start with the given prefix."""
+        return [cmd for cmd in self._unigrams if cmd.startswith(prefix)][:limit]
