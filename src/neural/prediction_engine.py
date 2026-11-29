@@ -365,3 +365,7 @@ class NeuralPredictionEngine:
     def most_recent_command(self) -> str:
         """Return the last command that was learned from usage."""
         return self._last_command or ""
+
+    def commands_by_length(self, max_len: int = 10) -> list:
+        """Return known commands shorter than or equal to max_len characters."""
+        return [cmd for cmd in self._unigrams if len(cmd) <= max_len]
