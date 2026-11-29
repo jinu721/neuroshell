@@ -287,3 +287,11 @@ class CommandProcessor:
         self._session_history.clear()
         self.execution_count = 0
         self._last_result = {}
+
+    def set_working_dir(self, path: str) -> bool:
+        """Change the working directory for future subprocess calls."""
+        import os
+        if os.path.isdir(path):
+            os.chdir(path)
+            return True
+        return False
