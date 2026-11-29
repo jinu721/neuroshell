@@ -346,3 +346,7 @@ class ConfigLoader:
         if key not in self._config:
             self._config[key] = default
         return self._config[key]
+
+    def clear(self) -> None:
+        """Wipe all in-memory config values."""
+        self._config.clear()
