@@ -300,3 +300,11 @@ class CommandProcessor:
         """Return the current working directory."""
         import os
         return os.getcwd()
+
+    def format_output(self, result: dict) -> str:
+        """Format an execution result dict into a printable string."""
+        if result.get("output"):
+            return result["output"].rstrip()
+        if result.get("error"):
+            return f"error: {result['error'].rstrip()}"
+        return ""
