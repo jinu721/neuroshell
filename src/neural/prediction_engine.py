@@ -355,3 +355,9 @@ class NeuralPredictionEngine:
     def get_prefix_matches(self, prefix: str, limit: int = 10) -> list:
         """Return all known commands that start with the given prefix."""
         return [cmd for cmd in self._unigrams if cmd.startswith(prefix)][:limit]
+
+    def average_command_length(self) -> float:
+        """Return the average character length of all known commands."""
+        if not self._unigrams:
+            return 0.0
+        return sum(len(c) for c in self._unigrams) / len(self._unigrams)
