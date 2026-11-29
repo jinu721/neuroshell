@@ -361,3 +361,7 @@ class NeuralPredictionEngine:
         if not self._unigrams:
             return 0.0
         return sum(len(c) for c in self._unigrams) / len(self._unigrams)
+
+    def most_recent_command(self) -> str:
+        """Return the last command that was learned from usage."""
+        return self._last_command or ""
