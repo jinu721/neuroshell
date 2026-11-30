@@ -350,3 +350,10 @@ class ConfigLoader:
     def clear(self) -> None:
         """Wipe all in-memory config values."""
         self._config.clear()
+
+    def get_float(self, key: str, default: float = 0.0) -> float:
+        """Return config value cast to float, using default on failure."""
+        try:
+            return float(self._config.get(key, default))
+        except (TypeError, ValueError):
+            return default
