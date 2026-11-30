@@ -299,3 +299,7 @@ class OllamaAgent:
     def has_history(self) -> bool:
         """Return True if there is any conversation history beyond system prompt."""
         return len(self.messages) > 1
+
+    def user_message_count(self) -> int:
+        """Return how many user messages are in the conversation history."""
+        return sum(1 for m in self.messages if m.get("role") == "user")
