@@ -369,3 +369,7 @@ class NeuralPredictionEngine:
     def commands_by_length(self, max_len: int = 10) -> list:
         """Return known commands shorter than or equal to max_len characters."""
         return [cmd for cmd in self._unigrams if len(cmd) <= max_len]
+
+    def is_empty(self) -> bool:
+        """Return True if the prediction model has no known commands yet."""
+        return len(self._unigrams) == 0
