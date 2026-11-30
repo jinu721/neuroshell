@@ -308,3 +308,7 @@ class CommandProcessor:
         if result.get("error"):
             return f"error: {result['error'].rstrip()}"
         return ""
+
+    def echo(self, text: str) -> dict:
+        """Return a success result wrapping arbitrary text as output."""
+        return {"success": True, "output": text, "error": ""}
