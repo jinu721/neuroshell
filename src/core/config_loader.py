@@ -361,3 +361,8 @@ class ConfigLoader:
     def pop(self, key: str, default=None):
         """Remove and return a config key, returning default if absent."""
         return self._config.pop(key, default)
+
+    def copy(self) -> dict:
+        """Return a deep copy of the current config dictionary."""
+        import copy
+        return copy.deepcopy(self._config)
