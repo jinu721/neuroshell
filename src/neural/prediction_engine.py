@@ -382,3 +382,7 @@ class NeuralPredictionEngine:
     def least_used(self, n: int = 5) -> list:
         """Return the n least frequently used commands."""
         return [cmd for cmd, _ in self._unigrams.most_common()[:-n-1:-1]]
+
+    def unique_prefixes(self) -> set:
+        """Return the set of first words (base commands) in the known history."""
+        return {cmd.split()[0] for cmd in self._unigrams if cmd.split()}
