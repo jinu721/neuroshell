@@ -378,3 +378,7 @@ class NeuralPredictionEngine:
         """Return all known commands that contain keyword as a substring."""
         kw = keyword.lower()
         return [cmd for cmd in self._unigrams if kw in cmd.lower()]
+
+    def least_used(self, n: int = 5) -> list:
+        """Return the n least frequently used commands."""
+        return [cmd for cmd, _ in self._unigrams.most_common()[:-n-1:-1]]
