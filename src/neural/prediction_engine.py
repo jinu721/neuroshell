@@ -386,3 +386,7 @@ class NeuralPredictionEngine:
     def unique_prefixes(self) -> set:
         """Return the set of first words (base commands) in the known history."""
         return {cmd.split()[0] for cmd in self._unigrams if cmd.split()}
+
+    def contains(self, cmd: str) -> bool:
+        """Return True if the exact command exists in the unigram model."""
+        return cmd in self._unigrams
