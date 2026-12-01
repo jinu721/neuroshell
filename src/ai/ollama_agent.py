@@ -307,3 +307,10 @@ class OllamaAgent:
     def assistant_message_count(self) -> int:
         """Return how many assistant messages are in the conversation."""
         return sum(1 for m in self.messages if m.get("role") == "assistant")
+
+    def last_command_output(self) -> str:
+        """Return the most recent command output fed back to the AI."""
+        for msg in reversed(self.messages):
+            if msg.get("role") == "user" and msg.get("content", "").startswith("Command output:"):
+                return msg["content"]
+        return ""
