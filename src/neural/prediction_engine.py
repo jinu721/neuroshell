@@ -373,3 +373,8 @@ class NeuralPredictionEngine:
     def is_empty(self) -> bool:
         """Return True if the prediction model has no known commands yet."""
         return len(self._unigrams) == 0
+
+    def search(self, keyword: str) -> list:
+        """Return all known commands that contain keyword as a substring."""
+        kw = keyword.lower()
+        return [cmd for cmd in self._unigrams if kw in cmd.lower()]
