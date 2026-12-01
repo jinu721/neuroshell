@@ -298,3 +298,7 @@ class PluginManager:
             "loaded":     self.list_loaded(),
             "count":      len(self.plugins),
         }
+
+    def filter(self, predicate) -> list:
+        """Return names of loaded plugins for which predicate(module) is True."""
+        return [name for name, mod in self.plugins.items() if predicate(mod)]
