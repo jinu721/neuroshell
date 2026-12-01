@@ -319,3 +319,8 @@ class CommandProcessor:
         if not os.path.isfile(script_path):
             return {"success": False, "output": "", "error": f"script not found: {script_path}"}
         return self.execute(f"bash {script_path}")
+
+    def expand_path(self, path: str) -> str:
+        """Expand ~ and env vars in a path string."""
+        import os
+        return os.path.expandvars(os.path.expanduser(path))
