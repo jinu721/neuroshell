@@ -312,3 +312,10 @@ class CommandProcessor:
     def echo(self, text: str) -> dict:
         """Return a success result wrapping arbitrary text as output."""
         return {"success": True, "output": text, "error": ""}
+
+    def run_script(self, script_path: str) -> dict:
+        """Execute a shell script file and return the result."""
+        import os
+        if not os.path.isfile(script_path):
+            return {"success": False, "output": "", "error": f"script not found: {script_path}"}
+        return self.execute(f"bash {script_path}")
