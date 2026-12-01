@@ -303,3 +303,7 @@ class OllamaAgent:
     def user_message_count(self) -> int:
         """Return how many user messages are in the conversation history."""
         return sum(1 for m in self.messages if m.get("role") == "user")
+
+    def assistant_message_count(self) -> int:
+        """Return how many assistant messages are in the conversation."""
+        return sum(1 for m in self.messages if m.get("role") == "assistant")
