@@ -324,3 +324,9 @@ class CommandProcessor:
         """Expand ~ and env vars in a path string."""
         import os
         return os.path.expandvars(os.path.expanduser(path))
+
+    def is_shell_builtin(self, cmd: str) -> bool:
+        """Return True if cmd is a known shell builtin (cd, export, etc.)."""
+        builtins = {"cd", "export", "source", "alias", "unalias", "echo",
+                    "exit", "pwd", "read", "set", "unset", "history"}
+        return cmd.strip().split()[0] in builtins if cmd.strip() else False
