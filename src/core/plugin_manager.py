@@ -302,3 +302,8 @@ class PluginManager:
     def filter(self, predicate) -> list:
         """Return names of loaded plugins for which predicate(module) is True."""
         return [name for name, mod in self.plugins.items() if predicate(mod)]
+
+    def apply_all(self, func_name: str, *args, **kwargs) -> dict:
+        """Call func_name on every loaded plugin; return {name: result} map."""
+        return {name: self.call(name, func_name, *args, **kwargs)
+                for name in self.plugins}
