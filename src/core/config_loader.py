@@ -357,3 +357,7 @@ class ConfigLoader:
             return float(self._config.get(key, default))
         except (TypeError, ValueError):
             return default
+
+    def pop(self, key: str, default=None):
+        """Remove and return a config key, returning default if absent."""
+        return self._config.pop(key, default)
