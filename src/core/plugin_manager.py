@@ -317,3 +317,7 @@ class PluginManager:
         """Return {plugin_name: author} for all loaded plugins."""
         return {name: getattr(mod, "__author__", "unknown")
                 for name, mod in self.plugins.items()}
+
+    def clear(self) -> None:
+        """Unload all plugins and reset the registry to empty."""
+        self.plugins.clear()
