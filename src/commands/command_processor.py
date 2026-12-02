@@ -336,3 +336,10 @@ class CommandProcessor:
         if not command.strip().startswith("sudo"):
             return f"sudo {command.strip()}"
         return command
+
+    def strip_sudo(self, command: str) -> str:
+        """Remove leading sudo from a command string."""
+        cmd = command.strip()
+        if cmd.startswith("sudo "):
+            return cmd[5:]
+        return cmd
