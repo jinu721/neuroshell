@@ -314,3 +314,9 @@ class OllamaAgent:
             if msg.get("role") == "user" and msg.get("content", "").startswith("Command output:"):
                 return msg["content"]
         return ""
+
+    def conversation_duration_estimate(self) -> str:
+        """Estimate reading time for the full conversation in minutes."""
+        total_words = sum(len(m.get("content", "").split()) for m in self.messages)
+        minutes = max(1, total_words // 200)
+        return f"~{minutes} min read"
