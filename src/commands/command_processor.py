@@ -330,3 +330,9 @@ class CommandProcessor:
         builtins = {"cd", "export", "source", "alias", "unalias", "echo",
                     "exit", "pwd", "read", "set", "unset", "history"}
         return cmd.strip().split()[0] in builtins if cmd.strip() else False
+
+    def prepend_sudo(self, command: str) -> str:
+        """Prepend sudo to a command if not already present."""
+        if not command.strip().startswith("sudo"):
+            return f"sudo {command.strip()}"
+        return command
