@@ -320,3 +320,8 @@ class OllamaAgent:
         total_words = sum(len(m.get("content", "").split()) for m in self.messages)
         minutes = max(1, total_words // 200)
         return f"~{minutes} min read"
+
+    def search_history(self, keyword: str) -> list:
+        """Return messages whose content contains the keyword."""
+        kw = keyword.lower()
+        return [m for m in self.messages if kw in m.get("content", "").lower()]
