@@ -307,3 +307,8 @@ class PluginManager:
         """Call func_name on every loaded plugin; return {name: result} map."""
         return {name: self.call(name, func_name, *args, **kwargs)
                 for name in self.plugins}
+
+    def version_map(self) -> dict:
+        """Return {plugin_name: version} for all loaded plugins."""
+        return {name: getattr(mod, "__version__", "unknown")
+                for name, mod in self.plugins.items()}
