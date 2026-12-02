@@ -366,3 +366,9 @@ class ConfigLoader:
         """Return a deep copy of the current config dictionary."""
         import copy
         return copy.deepcopy(self._config)
+
+    def diff(self, other: dict) -> dict:
+        """Return keys that differ between current config and another dict."""
+        return {k: (self._config.get(k), other.get(k))
+                for k in set(self._config) | set(other)
+                if self._config.get(k) != other.get(k)}
