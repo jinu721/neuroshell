@@ -401,3 +401,9 @@ class NeuralPredictionEngine:
             del self._bigrams[cmd_a][cmd_b]
             return True
         return False
+
+    def weight_boost(self, cmd: str, boost: int = 5) -> None:
+        """Artificially boost a command's frequency weight in the model."""
+        if self._is_clean_command(cmd):
+            self._unigrams[cmd] += boost
+            self._cache.clear()
