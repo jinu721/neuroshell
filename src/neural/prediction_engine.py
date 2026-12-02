@@ -390,3 +390,7 @@ class NeuralPredictionEngine:
     def contains(self, cmd: str) -> bool:
         """Return True if the exact command exists in the unigram model."""
         return cmd in self._unigrams
+
+    def top_bigrams(self, after_cmd: str, n: int = 5) -> list:
+        """Return top n commands that usually follow after_cmd."""
+        return [cmd for cmd, _ in self._bigrams.get(after_cmd, {}).most_common(n)]
