@@ -312,3 +312,8 @@ class PluginManager:
         """Return {plugin_name: version} for all loaded plugins."""
         return {name: getattr(mod, "__version__", "unknown")
                 for name, mod in self.plugins.items()}
+
+    def author_map(self) -> dict:
+        """Return {plugin_name: author} for all loaded plugins."""
+        return {name: getattr(mod, "__author__", "unknown")
+                for name, mod in self.plugins.items()}
