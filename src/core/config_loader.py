@@ -376,3 +376,10 @@ class ConfigLoader:
     def freeze(self) -> dict:
         """Return an immutable snapshot of the current config as a plain dict."""
         return dict(self._config)
+
+    def rename_key(self, old_key: str, new_key: str) -> bool:
+        """Rename a config key in-memory; returns False if old_key not found."""
+        if old_key not in self._config:
+            return False
+        self._config[new_key] = self._config.pop(old_key)
+        return True
