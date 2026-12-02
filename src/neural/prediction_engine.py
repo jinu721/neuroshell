@@ -394,3 +394,10 @@ class NeuralPredictionEngine:
     def top_bigrams(self, after_cmd: str, n: int = 5) -> list:
         """Return top n commands that usually follow after_cmd."""
         return [cmd for cmd, _ in self._bigrams.get(after_cmd, {}).most_common(n)]
+
+    def remove_bigram(self, cmd_a: str, cmd_b: str) -> bool:
+        """Remove the bigram link from cmd_a to cmd_b."""
+        if cmd_a in self._bigrams and cmd_b in self._bigrams[cmd_a]:
+            del self._bigrams[cmd_a][cmd_b]
+            return True
+        return False
