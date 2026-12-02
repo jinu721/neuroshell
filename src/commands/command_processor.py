@@ -343,3 +343,7 @@ class CommandProcessor:
         if cmd.startswith("sudo "):
             return cmd[5:]
         return cmd
+
+    def quote_arg(self, arg: str) -> str:
+        """Wrap an argument in single quotes for safe shell interpolation."""
+        return "'" + arg.replace("'", "'\\''") + "'"
