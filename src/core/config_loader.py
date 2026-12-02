@@ -372,3 +372,7 @@ class ConfigLoader:
         return {k: (self._config.get(k), other.get(k))
                 for k in set(self._config) | set(other)
                 if self._config.get(k) != other.get(k)}
+
+    def freeze(self) -> dict:
+        """Return an immutable snapshot of the current config as a plain dict."""
+        return dict(self._config)
