@@ -325,3 +325,9 @@ class OllamaAgent:
         """Return messages whose content contains the keyword."""
         kw = keyword.lower()
         return [m for m in self.messages if kw in m.get("content", "").lower()]
+
+    def pop_last_message(self) -> dict:
+        """Remove and return the last message in conversation history."""
+        if len(self.messages) > 1:
+            return self.messages.pop()
+        return {}
