@@ -383,3 +383,9 @@ class ConfigLoader:
             return False
         self._config[new_key] = self._config.pop(old_key)
         return True
+
+    def get_path(self, key: str, default: str = "") -> str:
+        """Return config value as an expanded filesystem path."""
+        import os
+        val = self._config.get(key, default)
+        return os.path.expandvars(os.path.expanduser(str(val)))
