@@ -416,3 +416,11 @@ class NeuralPredictionEngine:
             "cache_size":   len(self._cache),
             "history_len":  len(self.command_history),
         }
+
+    def top_pairs(self, n: int = 5) -> list:
+        """Return the n most common command-then-command bigram pairs."""
+        pairs = []
+        for cmd_a, followers in self._bigrams.items():
+            for cmd_b, count in followers.items():
+                pairs.append((cmd_a, cmd_b, count))
+        return sorted(pairs, key=lambda x: x[2], reverse=True)[:n]
