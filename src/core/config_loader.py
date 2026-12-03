@@ -393,3 +393,9 @@ class ConfigLoader:
     def set_many(self, mapping: dict) -> None:
         """Set multiple config keys at once from a dict."""
         self._config.update(mapping)
+
+    def export_env(self, prefix: str = "NEUROSHELL_") -> None:
+        """Export all config keys as environment variables with given prefix."""
+        import os
+        for k, v in self._config.items():
+            os.environ[f"{prefix}{k.upper()}"] = str(v)
