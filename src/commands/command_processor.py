@@ -358,3 +358,13 @@ class CommandProcessor:
         import re
         lines = self.multi_line_output(command)
         return [l for l in lines if re.search(pattern, l)]
+
+    def chain(self, *commands: str) -> list:
+        """Run commands sequentially with && logic, stop on first failure."""
+        results = []
+        for cmd in commands:
+            r = self.execute(cmd)
+            results.append(r)
+            if not r.get("success"):
+                break
+        return results
