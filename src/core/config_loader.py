@@ -389,3 +389,7 @@ class ConfigLoader:
         import os
         val = self._config.get(key, default)
         return os.path.expandvars(os.path.expanduser(str(val)))
+
+    def set_many(self, mapping: dict) -> None:
+        """Set multiple config keys at once from a dict."""
+        self._config.update(mapping)
