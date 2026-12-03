@@ -331,3 +331,12 @@ class OllamaAgent:
         if len(self.messages) > 1:
             return self.messages.pop()
         return {}
+
+    def conversation_as_text(self) -> str:
+        """Return the full conversation as a plain text transcript."""
+        lines = []
+        for m in self.messages:
+            role = m.get("role", "?").upper()
+            content = m.get("content", "")
+            lines.append(f"[{role}]\n{content}\n")
+        return "\n".join(lines)
