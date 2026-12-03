@@ -352,3 +352,9 @@ class CommandProcessor:
         """Execute command and return stdout as a list of lines."""
         result = self.execute(command)
         return result.get("output", "").splitlines()
+
+    def grep_output(self, command: str, pattern: str) -> list:
+        """Run command and return only lines matching pattern."""
+        import re
+        lines = self.multi_line_output(command)
+        return [l for l in lines if re.search(pattern, l)]
