@@ -424,3 +424,12 @@ class NeuralPredictionEngine:
             for cmd_b, count in followers.items():
                 pairs.append((cmd_a, cmd_b, count))
         return sorted(pairs, key=lambda x: x[2], reverse=True)[:n]
+
+    def entropy(self) -> float:
+        """Calculate Shannon entropy of the command frequency distribution."""
+        import math
+        total = sum(self._unigrams.values())
+        if total == 0:
+            return 0.0
+        return -sum((c / total) * math.log2(c / total)
+                    for c in self._unigrams.values() if c > 0)
