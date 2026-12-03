@@ -326,3 +326,9 @@ class PluginManager:
         """Return names of loaded plugins that have a callable func_name."""
         return [name for name, mod in self.plugins.items()
                 if callable(getattr(mod, func_name, None))]
+
+    def broadcast(self, event: str, *args, **kwargs) -> dict:
+        """Call on_<event> on every plugin that implements it."""
+        func_name = f"on_{event}"
+        return {name: self.call(name, func_name, *args, **kwargs)
+                for name in self.find(func_name)}
