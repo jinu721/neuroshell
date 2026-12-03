@@ -321,3 +321,8 @@ class PluginManager:
     def clear(self) -> None:
         """Unload all plugins and reset the registry to empty."""
         self.plugins.clear()
+
+    def find(self, func_name: str) -> list:
+        """Return names of loaded plugins that have a callable func_name."""
+        return [name for name, mod in self.plugins.items()
+                if callable(getattr(mod, func_name, None))]
