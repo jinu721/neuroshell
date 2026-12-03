@@ -347,3 +347,8 @@ class CommandProcessor:
     def quote_arg(self, arg: str) -> str:
         """Wrap an argument in single quotes for safe shell interpolation."""
         return "'" + arg.replace("'", "'\\''") + "'"
+
+    def multi_line_output(self, command: str) -> list:
+        """Execute command and return stdout as a list of lines."""
+        result = self.execute(command)
+        return result.get("output", "").splitlines()
