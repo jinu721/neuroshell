@@ -407,3 +407,12 @@ class NeuralPredictionEngine:
         if self._is_clean_command(cmd):
             self._unigrams[cmd] += boost
             self._cache.clear()
+
+    def snapshot(self) -> dict:
+        """Return a point-in-time dict of model stats."""
+        return {
+            "vocabulary":   len(self._unigrams),
+            "bigram_keys":  len(self._bigrams),
+            "cache_size":   len(self._cache),
+            "history_len":  len(self.command_history),
+        }
