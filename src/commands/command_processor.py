@@ -373,3 +373,8 @@ class CommandProcessor:
         """Return True if path points to an existing file."""
         import os
         return os.path.isfile(os.path.expanduser(path))
+
+    def dir_exists(self, path: str) -> bool:
+        """Return True if path points to an existing directory."""
+        import os
+        return os.path.isdir(os.path.expanduser(path))
