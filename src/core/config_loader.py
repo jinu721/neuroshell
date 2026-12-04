@@ -403,3 +403,8 @@ class ConfigLoader:
     def filter_keys(self, prefix: str) -> dict:
         """Return all config entries whose keys start with prefix."""
         return {k: v for k, v in self._config.items() if k.startswith(prefix)}
+
+    def invert(self) -> dict:
+        """Return a dict with values as keys and keys as values (string values only)."""
+        return {str(v): k for k, v in self._config.items()
+                if isinstance(v, (str, int, float, bool))}
