@@ -408,3 +408,7 @@ class ConfigLoader:
         """Return a dict with values as keys and keys as values (string values only)."""
         return {str(v): k for k, v in self._config.items()
                 if isinstance(v, (str, int, float, bool))}
+
+    def as_env_string(self) -> str:
+        """Return config as a newline-separated KEY=value string."""
+        return "\n".join(f"{k.upper()}={v}" for k, v in self._config.items())
