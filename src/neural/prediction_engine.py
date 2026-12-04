@@ -441,3 +441,11 @@ class NeuralPredictionEngine:
     def commands_starting_with_docker(self) -> list:
         """Return all known docker commands from history."""
         return [cmd for cmd in self._unigrams if cmd.startswith("docker")]
+
+    def frequency_percentile(self, cmd: str) -> float:
+        """Return what percentile (0-100) this command's frequency is at."""
+        if not self._unigrams or cmd not in self._unigrams:
+            return 0.0
+        counts = sorted(self._unigrams.values())
+        rank = counts.index(self._unigrams[cmd])
+        return round((rank / len(counts)) * 100, 1)
