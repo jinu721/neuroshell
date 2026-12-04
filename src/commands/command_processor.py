@@ -368,3 +368,8 @@ class CommandProcessor:
             if not r.get("success"):
                 break
         return results
+
+    def file_exists(self, path: str) -> bool:
+        """Return True if path points to an existing file."""
+        import os
+        return os.path.isfile(os.path.expanduser(path))
