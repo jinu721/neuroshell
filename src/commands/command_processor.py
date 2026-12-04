@@ -382,3 +382,7 @@ class CommandProcessor:
     def tail_output(self, command: str, n: int = 10) -> list:
         """Run command and return the last n lines of output."""
         return self.multi_line_output(command)[-n:]
+
+    def head_output(self, command: str, n: int = 10) -> list:
+        """Run command and return the first n lines of output."""
+        return self.multi_line_output(command)[:n]
