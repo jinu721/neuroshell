@@ -378,3 +378,7 @@ class CommandProcessor:
         """Return True if path points to an existing directory."""
         import os
         return os.path.isdir(os.path.expanduser(path))
+
+    def tail_output(self, command: str, n: int = 10) -> list:
+        """Run command and return the last n lines of output."""
+        return self.multi_line_output(command)[-n:]
