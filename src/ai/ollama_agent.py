@@ -340,3 +340,7 @@ class OllamaAgent:
             content = m.get("content", "")
             lines.append(f"[{role}]\n{content}\n")
         return "\n".join(lines)
+
+    def prepend_context(self, context_text: str) -> None:
+        """Inject a user-role context message at the start of the conversation."""
+        self.messages.insert(1, {"role": "user", "content": context_text})
