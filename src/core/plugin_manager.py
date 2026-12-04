@@ -332,3 +332,7 @@ class PluginManager:
         func_name = f"on_{event}"
         return {name: self.call(name, func_name, *args, **kwargs)
                 for name in self.find(func_name)}
+
+    def disable(self, plugin_name: str) -> bool:
+        """Alias for unload — disable a plugin by removing it from the registry."""
+        return self.unload(plugin_name)
