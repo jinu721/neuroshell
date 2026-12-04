@@ -344,3 +344,12 @@ class OllamaAgent:
     def prepend_context(self, context_text: str) -> None:
         """Inject a user-role context message at the start of the conversation."""
         self.messages.insert(1, {"role": "user", "content": context_text})
+
+    def replace_system_note(self, old: str, new: str) -> bool:
+        """Replace a substring in the system prompt; returns False if not found."""
+        if self.messages and self.messages[0].get("role") == "system":
+            content = self.messages[0]["content"]
+            if old in content:
+                self.messages[0]["content"] = content.replace(old, new)
+                return True
+        return False
