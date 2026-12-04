@@ -399,3 +399,7 @@ class ConfigLoader:
         import os
         for k, v in self._config.items():
             os.environ[f"{prefix}{k.upper()}"] = str(v)
+
+    def filter_keys(self, prefix: str) -> dict:
+        """Return all config entries whose keys start with prefix."""
+        return {k: v for k, v in self._config.items() if k.startswith(prefix)}
