@@ -336,3 +336,7 @@ class PluginManager:
     def disable(self, plugin_name: str) -> bool:
         """Alias for unload — disable a plugin by removing it from the registry."""
         return self.unload(plugin_name)
+
+    def enable(self, plugin_name: str) -> bool:
+        """Alias for safe_load — enable a plugin by loading it."""
+        return self.safe_load(plugin_name)
