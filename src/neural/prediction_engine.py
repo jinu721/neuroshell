@@ -433,3 +433,7 @@ class NeuralPredictionEngine:
             return 0.0
         return -sum((c / total) * math.log2(c / total)
                     for c in self._unigrams.values() if c > 0)
+
+    def commands_starting_with_git(self) -> list:
+        """Return all known git subcommands from history."""
+        return [cmd for cmd in self._unigrams if cmd.startswith("git ")]
