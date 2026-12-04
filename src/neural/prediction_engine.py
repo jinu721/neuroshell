@@ -437,3 +437,7 @@ class NeuralPredictionEngine:
     def commands_starting_with_git(self) -> list:
         """Return all known git subcommands from history."""
         return [cmd for cmd in self._unigrams if cmd.startswith("git ")]
+
+    def commands_starting_with_docker(self) -> list:
+        """Return all known docker commands from history."""
+        return [cmd for cmd in self._unigrams if cmd.startswith("docker")]
