@@ -396,3 +396,8 @@ class CommandProcessor:
         """Return the line count of a command's stdout output."""
         output = self.execute(command).get("output", "")
         return len(output.splitlines())
+
+    def success_count(self) -> int:
+        """Return count of successful executions this session."""
+        return sum(1 for cmd in self._session_history
+                   if self._last_result.get("success"))
