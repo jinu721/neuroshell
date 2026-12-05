@@ -353,3 +353,9 @@ class OllamaAgent:
                 self.messages[0]["content"] = content.replace(old, new)
                 return True
         return False
+
+    def inject_examples(self, examples: list) -> None:
+        """Add few-shot examples as alternating user/assistant messages."""
+        for user_msg, assistant_msg in examples:
+            self.messages.append({"role": "user",      "content": user_msg})
+            self.messages.append({"role": "assistant", "content": assistant_msg})
