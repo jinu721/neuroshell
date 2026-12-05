@@ -457,3 +457,9 @@ class NeuralPredictionEngine:
             base = cmd.split()[0] if cmd.split() else cmd
             clusters.setdefault(base, []).append(cmd)
         return clusters
+
+    def longest_command(self) -> str:
+        """Return the longest command string in the unigram model."""
+        if not self._unigrams:
+            return ""
+        return max(self._unigrams, key=len)
