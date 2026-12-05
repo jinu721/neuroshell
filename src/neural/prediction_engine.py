@@ -463,3 +463,7 @@ class NeuralPredictionEngine:
         if not self._unigrams:
             return ""
         return max(self._unigrams, key=len)
+
+    def commands_with_pipes(self) -> list:
+        """Return known commands that use shell pipes."""
+        return [cmd for cmd in self._unigrams if "|" in cmd]
