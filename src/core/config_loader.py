@@ -412,3 +412,8 @@ class ConfigLoader:
     def as_env_string(self) -> str:
         """Return config as a newline-separated KEY=value string."""
         return "\n".join(f"{k.upper()}={v}" for k, v in self._config.items())
+
+    def watch(self, key: str, callback) -> None:
+        """Register a callback to be called when key is updated via set_value."""
+        self._watchers = getattr(self, "_watchers", {})
+        self._watchers[key] = callback
