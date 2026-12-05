@@ -340,3 +340,7 @@ class PluginManager:
     def enable(self, plugin_name: str) -> bool:
         """Alias for safe_load — enable a plugin by loading it."""
         return self.safe_load(plugin_name)
+
+    def summary(self) -> str:
+        """Return a one-line human-readable summary of the plugin manager."""
+        return f"{len(self.plugins)} plugin(s) loaded from {self.plugin_dir}"
