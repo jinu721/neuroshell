@@ -386,3 +386,8 @@ class CommandProcessor:
     def head_output(self, command: str, n: int = 10) -> list:
         """Run command and return the first n lines of output."""
         return self.multi_line_output(command)[:n]
+
+    def word_count(self, command: str) -> int:
+        """Return the word count of a command's stdout output."""
+        output = self.execute(command).get("output", "")
+        return len(output.split())
