@@ -425,3 +425,7 @@ class ConfigLoader:
             del watchers[key]
             return True
         return False
+
+    def summary(self) -> str:
+        """Return a one-line summary of the config state."""
+        return f"ConfigLoader: {len(self._config)} keys from {self.config_path}"
