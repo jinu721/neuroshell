@@ -391,3 +391,8 @@ class CommandProcessor:
         """Return the word count of a command's stdout output."""
         output = self.execute(command).get("output", "")
         return len(output.split())
+
+    def line_count(self, command: str) -> int:
+        """Return the line count of a command's stdout output."""
+        output = self.execute(command).get("output", "")
+        return len(output.splitlines())
