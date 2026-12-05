@@ -359,3 +359,14 @@ class OllamaAgent:
         for user_msg, assistant_msg in examples:
             self.messages.append({"role": "user",      "content": user_msg})
             self.messages.append({"role": "assistant", "content": assistant_msg})
+
+    def summarize_session(self) -> dict:
+        """Return a summary of the current agent session."""
+        return {
+            "model":          self.model,
+            "messages":       len(self.messages),
+            "user_turns":     self.user_message_count(),
+            "assistant_turns":self.assistant_message_count(),
+            "tokens_est":     self.conversation_tokens_estimate(),
+            "commands_run":   len(self.summarize_commands_run()),
+        }
