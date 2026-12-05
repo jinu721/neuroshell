@@ -449,3 +449,11 @@ class NeuralPredictionEngine:
         counts = sorted(self._unigrams.values())
         rank = counts.index(self._unigrams[cmd])
         return round((rank / len(counts)) * 100, 1)
+
+    def cluster_by_prefix(self) -> dict:
+        """Group known commands by their first word (base command)."""
+        clusters = {}
+        for cmd in self._unigrams:
+            base = cmd.split()[0] if cmd.split() else cmd
+            clusters.setdefault(base, []).append(cmd)
+        return clusters
