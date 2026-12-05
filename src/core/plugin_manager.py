@@ -344,3 +344,9 @@ class PluginManager:
     def summary(self) -> str:
         """Return a one-line human-readable summary of the plugin manager."""
         return f"{len(self.plugins)} plugin(s) loaded from {self.plugin_dir}"
+
+    def newest(self) -> str:
+        """Return the name of the most recently loaded plugin."""
+        if not self.plugins:
+            return ""
+        return list(self.plugins.keys())[-1]
