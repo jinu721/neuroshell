@@ -417,3 +417,11 @@ class ConfigLoader:
         """Register a callback to be called when key is updated via set_value."""
         self._watchers = getattr(self, "_watchers", {})
         self._watchers[key] = callback
+
+    def unwatch(self, key: str) -> bool:
+        """Remove a registered watcher callback for a key."""
+        watchers = getattr(self, "_watchers", {})
+        if key in watchers:
+            del watchers[key]
+            return True
+        return False
