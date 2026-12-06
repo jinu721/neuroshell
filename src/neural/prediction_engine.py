@@ -471,3 +471,7 @@ class NeuralPredictionEngine:
     def commands_with_flags(self) -> list:
         """Return known commands that include flag arguments (starting with -)."""
         return [cmd for cmd in self._unigrams if " -" in cmd]
+
+    def commands_with_sudo(self) -> list:
+        """Return known commands that require sudo privileges."""
+        return [cmd for cmd in self._unigrams if cmd.startswith("sudo ")]
