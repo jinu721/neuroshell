@@ -382,3 +382,7 @@ class OllamaAgent:
     def set_max_tokens(self, n: int) -> None:
         """Set the maximum tokens the model should generate per response."""
         self._max_tokens = max(1, n)
+
+    def get_max_tokens(self) -> int:
+        """Return the configured max token limit."""
+        return getattr(self, "_max_tokens", 2048)
