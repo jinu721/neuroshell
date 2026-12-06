@@ -350,3 +350,8 @@ class PluginManager:
         if not self.plugins:
             return ""
         return list(self.plugins.keys())[-1]
+
+    def swap(self, old_name: str, new_name: str) -> bool:
+        """Unload old_name plugin and load new_name in its place."""
+        self.unload(old_name)
+        return self.safe_load(new_name)
