@@ -368,3 +368,7 @@ class PluginManager:
         spec.loader.exec_module(mod)
         self.plugins[p.stem] = mod
         return True
+
+    def export_manifest(self) -> dict:
+        """Return a manifest dict of all loaded plugins with their metadata."""
+        return {name: self.get_metadata(name) for name in self.plugins}
