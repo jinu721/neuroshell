@@ -409,3 +409,13 @@ class CommandProcessor:
             if result.get("success"):
                 return result
         return result
+
+    def tee_execute(self, command: str, log_path: str) -> dict:
+        """Execute command and also write output to a log file."""
+        result = self.execute(command)
+        try:
+            with open(log_path, "a") as f:
+                f.write(f"$ {command}\n{result.get('output', '')}\n")
+        except Exception:
+            pass
+        return result
