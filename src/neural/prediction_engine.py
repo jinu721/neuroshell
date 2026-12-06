@@ -485,3 +485,7 @@ class NeuralPredictionEngine:
     def commands_above_frequency(self, threshold: int) -> list:
         """Return commands used more than threshold times."""
         return [cmd for cmd, cnt in self._unigrams.items() if cnt > threshold]
+
+    def bigram_count(self) -> int:
+        """Return total number of unique bigram pairs in the model."""
+        return sum(len(v) for v in self._bigrams.values())
