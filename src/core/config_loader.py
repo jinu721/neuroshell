@@ -435,3 +435,9 @@ class ConfigLoader:
         prefix = section.rstrip(".") + "."
         return {k[len(prefix):]: v for k, v in self._config.items()
                 if k.startswith(prefix)}
+
+    def set_section(self, section: str, mapping: dict) -> None:
+        """Write a dict of keys under a dot-prefixed section namespace."""
+        prefix = section.rstrip(".") + "."
+        for k, v in mapping.items():
+            self._config[prefix + k] = v
