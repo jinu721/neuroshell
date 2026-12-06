@@ -433,3 +433,12 @@ class CommandProcessor:
         result = self.execute(command)
         if not result.get("success"):
             raise RuntimeError(f"Command failed: {command}\n{result.get('error')}")
+
+    def run_background(self, command: str) -> int:
+        """Start command in background and return its PID."""
+        import subprocess
+        proc = subprocess.Popen(
+            command, shell=True, stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL
+        )
+        return proc.pid
