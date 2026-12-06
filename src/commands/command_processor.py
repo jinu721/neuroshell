@@ -423,3 +423,7 @@ class CommandProcessor:
     def output_contains(self, command: str, text: str) -> bool:
         """Return True if command stdout contains the given text."""
         return text in self.execute(command).get("output", "")
+
+    def exit_code(self, command: str) -> int:
+        """Run command and return its exit code (0=success, 1=failure)."""
+        return 0 if self.execute(command).get("success") else 1
