@@ -475,3 +475,9 @@ class NeuralPredictionEngine:
     def commands_with_sudo(self) -> list:
         """Return known commands that require sudo privileges."""
         return [cmd for cmd in self._unigrams if cmd.startswith("sudo ")]
+
+    def sample_commands(self, n: int = 5) -> list:
+        """Return n randomly sampled commands from the known vocabulary."""
+        import random
+        cmds = list(self._unigrams.keys())
+        return random.sample(cmds, min(n, len(cmds)))
