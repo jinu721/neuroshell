@@ -374,3 +374,7 @@ class OllamaAgent:
     def set_temperature(self, temp: float) -> None:
         """Store a temperature hint to pass to Ollama on next request."""
         self._temperature = max(0.0, min(2.0, temp))
+
+    def get_temperature(self) -> float:
+        """Return the currently configured temperature value."""
+        return getattr(self, "_temperature", 0.7)
