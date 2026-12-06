@@ -378,3 +378,7 @@ class OllamaAgent:
     def get_temperature(self) -> float:
         """Return the currently configured temperature value."""
         return getattr(self, "_temperature", 0.7)
+
+    def set_max_tokens(self, n: int) -> None:
+        """Set the maximum tokens the model should generate per response."""
+        self._max_tokens = max(1, n)
