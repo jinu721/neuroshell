@@ -370,3 +370,7 @@ class OllamaAgent:
             "tokens_est":     self.conversation_tokens_estimate(),
             "commands_run":   len(self.summarize_commands_run()),
         }
+
+    def set_temperature(self, temp: float) -> None:
+        """Store a temperature hint to pass to Ollama on next request."""
+        self._temperature = max(0.0, min(2.0, temp))
