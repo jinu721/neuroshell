@@ -419,3 +419,7 @@ class CommandProcessor:
         except Exception:
             pass
         return result
+
+    def output_contains(self, command: str, text: str) -> bool:
+        """Return True if command stdout contains the given text."""
+        return text in self.execute(command).get("output", "")
