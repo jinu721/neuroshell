@@ -449,3 +449,10 @@ class ConfigLoader:
     def validate_types(self, schema: dict) -> bool:
         """Return True if all schema keys exist and match expected types."""
         return not self.schema_validate(schema)
+
+    def interpolate(self, template: str) -> str:
+        """Replace {key} placeholders in template with config values."""
+        import re
+        def replacer(m):
+            return str(self._config.get(m.group(1), m.group(0)))
+        return re.sub(r"\{(\w+)\}", replacer, template)
