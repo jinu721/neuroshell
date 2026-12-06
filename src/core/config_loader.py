@@ -429,3 +429,9 @@ class ConfigLoader:
     def summary(self) -> str:
         """Return a one-line summary of the config state."""
         return f"ConfigLoader: {len(self._config)} keys from {self.config_path}"
+
+    def get_section(self, section: str) -> dict:
+        """Return all keys that belong to a dot-prefixed section."""
+        prefix = section.rstrip(".") + "."
+        return {k[len(prefix):]: v for k, v in self._config.items()
+                if k.startswith(prefix)}
