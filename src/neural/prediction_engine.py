@@ -489,3 +489,7 @@ class NeuralPredictionEngine:
     def bigram_count(self) -> int:
         """Return total number of unique bigram pairs in the model."""
         return sum(len(v) for v in self._bigrams.values())
+
+    def commands_ending_with(self, suffix: str) -> list:
+        """Return known commands that end with the given suffix."""
+        return [cmd for cmd in self._unigrams if cmd.endswith(suffix)]
