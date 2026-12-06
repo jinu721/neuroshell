@@ -401,3 +401,11 @@ class CommandProcessor:
         """Return count of successful executions this session."""
         return sum(1 for cmd in self._session_history
                    if self._last_result.get("success"))
+
+    def retry(self, command: str, attempts: int = 3) -> dict:
+        """Execute command up to attempts times, returning first success."""
+        for i in range(attempts):
+            result = self.execute(command)
+            if result.get("success"):
+                return result
+        return result
