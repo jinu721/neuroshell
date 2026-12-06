@@ -481,3 +481,7 @@ class NeuralPredictionEngine:
         import random
         cmds = list(self._unigrams.keys())
         return random.sample(cmds, min(n, len(cmds)))
+
+    def commands_above_frequency(self, threshold: int) -> list:
+        """Return commands used more than threshold times."""
+        return [cmd for cmd, cnt in self._unigrams.items() if cnt > threshold]
