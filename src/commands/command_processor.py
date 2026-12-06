@@ -427,3 +427,9 @@ class CommandProcessor:
     def exit_code(self, command: str) -> int:
         """Run command and return its exit code (0=success, 1=failure)."""
         return 0 if self.execute(command).get("success") else 1
+
+    def assert_success(self, command: str) -> None:
+        """Execute command and raise RuntimeError if it fails."""
+        result = self.execute(command)
+        if not result.get("success"):
+            raise RuntimeError(f"Command failed: {command}\n{result.get('error')}")
