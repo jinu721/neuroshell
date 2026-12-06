@@ -467,3 +467,7 @@ class NeuralPredictionEngine:
     def commands_with_pipes(self) -> list:
         """Return known commands that use shell pipes."""
         return [cmd for cmd in self._unigrams if "|" in cmd]
+
+    def commands_with_flags(self) -> list:
+        """Return known commands that include flag arguments (starting with -)."""
+        return [cmd for cmd in self._unigrams if " -" in cmd]
