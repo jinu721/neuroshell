@@ -355,3 +355,16 @@ class PluginManager:
         """Unload old_name plugin and load new_name in its place."""
         self.unload(old_name)
         return self.safe_load(new_name)
+
+    def load_from_path(self, path: str) -> bool:
+        """Load a plugin directly from an absolute file path."""
+        import importlib.util
+        from pathlib import Path
+        p = Path(path)
+        if not p.exists():
+            return False
+        spec = importlib.util.spec_from_file_location(p.stem, p)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        self.plugins[p.stem] = mod
+        return True
