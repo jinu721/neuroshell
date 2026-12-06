@@ -441,3 +441,7 @@ class ConfigLoader:
         prefix = section.rstrip(".") + "."
         for k, v in mapping.items():
             self._config[prefix + k] = v
+
+    def type_map(self) -> dict:
+        """Return {key: type_name} for all current config values."""
+        return {k: type(v).__name__ for k, v in self._config.items()}
