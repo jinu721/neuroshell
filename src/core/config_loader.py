@@ -445,3 +445,7 @@ class ConfigLoader:
     def type_map(self) -> dict:
         """Return {key: type_name} for all current config values."""
         return {k: type(v).__name__ for k, v in self._config.items()}
+
+    def validate_types(self, schema: dict) -> bool:
+        """Return True if all schema keys exist and match expected types."""
+        return not self.schema_validate(schema)
