@@ -501,3 +501,11 @@ class NeuralPredictionEngine:
     def commands_with_redirection(self) -> list:
         """Return known commands that use output redirection (> or >>)."""
         return [cmd for cmd in self._unigrams if ">" in cmd]
+
+    def recency_score(self, cmd: str) -> float:
+        """Score a command by how recently it appeared in session history."""
+        history = [e["command"] for e in self.command_history]
+        if cmd not in history:
+            return 0.0
+        last_idx = len(history) - 1 - history[::-1].index(cmd)
+        return round((last_idx + 1) / len(history), 3)
