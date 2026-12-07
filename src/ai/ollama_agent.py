@@ -386,3 +386,7 @@ class OllamaAgent:
     def get_max_tokens(self) -> int:
         """Return the configured max token limit."""
         return getattr(self, "_max_tokens", 2048)
+
+    def set_stop_sequences(self, sequences: list) -> None:
+        """Set stop sequences to terminate generation early."""
+        self._stop_sequences = sequences
