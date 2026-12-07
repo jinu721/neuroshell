@@ -464,3 +464,8 @@ class CommandProcessor:
         """Split a command string into (base_cmd, args_string) tuple."""
         parts = command.strip().split(None, 1)
         return (parts[0], parts[1]) if len(parts) > 1 else (parts[0], "")
+
+    def run_and_capture_lines(self, command: str) -> list:
+        """Run command and return stdout as a stripped list of non-empty lines."""
+        output = self.execute(command).get("output", "")
+        return [l.strip() for l in output.splitlines() if l.strip()]
