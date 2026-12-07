@@ -497,3 +497,7 @@ class NeuralPredictionEngine:
     def history_window(self, last_n: int = 10) -> list:
         """Return the last N command history entries."""
         return self.command_history[-last_n:]
+
+    def commands_with_redirection(self) -> list:
+        """Return known commands that use output redirection (> or >>)."""
+        return [cmd for cmd in self._unigrams if ">" in cmd]
