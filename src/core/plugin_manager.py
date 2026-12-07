@@ -381,3 +381,11 @@ class PluginManager:
             self._hooks[event].append(plugin_name)
             return True
         return False
+
+    def unhook(self, event: str, plugin_name: str) -> bool:
+        """Unregister a plugin from an event hook."""
+        hooks = getattr(self, "_hooks", {})
+        if event in hooks and plugin_name in hooks[event]:
+            hooks[event].remove(plugin_name)
+            return True
+        return False
