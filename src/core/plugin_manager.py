@@ -372,3 +372,12 @@ class PluginManager:
     def export_manifest(self) -> dict:
         """Return a manifest dict of all loaded plugins with their metadata."""
         return {name: self.get_metadata(name) for name in self.plugins}
+
+    def hook(self, event: str, plugin_name: str) -> bool:
+        """Register a plugin to handle a specific event hook."""
+        self._hooks = getattr(self, "_hooks", {})
+        self._hooks.setdefault(event, [])
+        if plugin_name not in self._hooks[event]:
+            self._hooks[event].append(plugin_name)
+            return True
+        return False
