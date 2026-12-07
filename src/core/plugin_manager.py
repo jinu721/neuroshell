@@ -389,3 +389,11 @@ class PluginManager:
             hooks[event].remove(plugin_name)
             return True
         return False
+
+    def fire(self, event: str, *args, **kwargs) -> dict:
+        """Fire an event and call all hooked plugins' on_<event> handler."""
+        hooks = getattr(self, "_hooks", {})
+        results = {}
+        for plugin_name in hooks.get(event, []):
+            results[plugin_name] = self.call(plugin_name, f"on_{event}", *args, **kwargs)
+        return results
