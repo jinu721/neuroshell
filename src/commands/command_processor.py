@@ -451,3 +451,11 @@ class CommandProcessor:
             "error":   "",
             "dry_run": True,
         }
+
+    def interactive_confirm(self, command: str) -> bool:
+        """Prompt the user to confirm before running a command."""
+        try:
+            answer = input(f"Run: {command!r}? [y/N] ").strip().lower()
+            return answer in ("y", "yes")
+        except (EOFError, KeyboardInterrupt):
+            return False
