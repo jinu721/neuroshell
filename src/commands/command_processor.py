@@ -442,3 +442,12 @@ class CommandProcessor:
             stderr=subprocess.DEVNULL
         )
         return proc.pid
+
+    def dry_run(self, command: str) -> dict:
+        """Simulate execution without running — returns what would run."""
+        return {
+            "success": True,
+            "output":  f"[dry-run] would execute: {command}",
+            "error":   "",
+            "dry_run": True,
+        }
