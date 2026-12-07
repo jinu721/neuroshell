@@ -468,3 +468,11 @@ class ConfigLoader:
             node[keys[-1]] = default
             return default
         return val
+
+    def remove_section(self, section: str) -> int:
+        """Remove all keys belonging to a dot-prefixed section."""
+        prefix = section.rstrip(".") + "."
+        keys = [k for k in self._config if k.startswith(prefix)]
+        for k in keys:
+            del self._config[k]
+        return len(keys)
