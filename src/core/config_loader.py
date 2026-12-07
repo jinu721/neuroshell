@@ -476,3 +476,11 @@ class ConfigLoader:
         for k in keys:
             del self._config[k]
         return len(keys)
+
+    def list_sections(self) -> list:
+        """Return distinct section prefixes found in the config keys."""
+        sections = set()
+        for k in self._config:
+            if "." in k:
+                sections.add(k.split(".")[0])
+        return sorted(sections)
