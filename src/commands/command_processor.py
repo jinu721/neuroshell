@@ -484,3 +484,8 @@ class CommandProcessor:
             "avg":  round(sum(times) / len(times), 4),
             "runs": runs,
         }
+
+    def absolute_path(self, path: str) -> str:
+        """Return the absolute, normalized path string."""
+        import os
+        return os.path.abspath(os.path.expanduser(path))
