@@ -459,3 +459,8 @@ class CommandProcessor:
             return answer in ("y", "yes")
         except (EOFError, KeyboardInterrupt):
             return False
+
+    def split_command(self, command: str) -> tuple:
+        """Split a command string into (base_cmd, args_string) tuple."""
+        parts = command.strip().split(None, 1)
+        return (parts[0], parts[1]) if len(parts) > 1 else (parts[0], "")
