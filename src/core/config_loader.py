@@ -484,3 +484,7 @@ class ConfigLoader:
             if "." in k:
                 sections.add(k.split(".")[0])
         return sorted(sections)
+
+    def audit_log(self) -> list:
+        """Return a list of all set/delete operations recorded this session."""
+        return list(getattr(self, "_audit", []))
