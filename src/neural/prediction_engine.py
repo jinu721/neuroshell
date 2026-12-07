@@ -515,3 +515,8 @@ class NeuralPredictionEngine:
         freq = self._unigrams.get(cmd, 0) / max(sum(self._unigrams.values()), 1)
         rec  = self.recency_score(cmd)
         return round(freq * 0.6 + rec * 0.4, 4)
+
+    def top_scored(self, n: int = 10) -> list:
+        """Return top n commands ranked by combined relevance score."""
+        scored = [(cmd, self.combined_score(cmd)) for cmd in self._unigrams]
+        return [cmd for cmd, _ in sorted(scored, key=lambda x: x[1], reverse=True)[:n]]
