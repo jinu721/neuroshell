@@ -397,3 +397,8 @@ class PluginManager:
         for plugin_name in hooks.get(event, []):
             results[plugin_name] = self.call(plugin_name, f"on_{event}", *args, **kwargs)
         return results
+
+    def assert_loaded(self, plugin_name: str) -> None:
+        """Raise RuntimeError if the named plugin is not loaded."""
+        if plugin_name not in self.plugins:
+            raise RuntimeError(f"Plugin '{plugin_name}' is not loaded.")
