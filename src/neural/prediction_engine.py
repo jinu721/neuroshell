@@ -530,3 +530,12 @@ class NeuralPredictionEngine:
                 node = node.setdefault(ch, {})
             node["$"] = True
         return trie
+
+    def commands_matching_regex(self, pattern: str) -> list:
+        """Return known commands matching a regular expression pattern."""
+        import re
+        try:
+            rx = re.compile(pattern)
+            return [cmd for cmd in self._unigrams if rx.search(cmd)]
+        except re.error:
+            return []
