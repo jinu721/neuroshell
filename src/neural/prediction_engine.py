@@ -509,3 +509,9 @@ class NeuralPredictionEngine:
             return 0.0
         last_idx = len(history) - 1 - history[::-1].index(cmd)
         return round((last_idx + 1) / len(history), 3)
+
+    def combined_score(self, cmd: str) -> float:
+        """Combine frequency and recency into a single relevance score."""
+        freq = self._unigrams.get(cmd, 0) / max(sum(self._unigrams.values()), 1)
+        rec  = self.recency_score(cmd)
+        return round(freq * 0.6 + rec * 0.4, 4)
