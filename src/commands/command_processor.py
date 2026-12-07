@@ -469,3 +469,18 @@ class CommandProcessor:
         """Run command and return stdout as a stripped list of non-empty lines."""
         output = self.execute(command).get("output", "")
         return [l.strip() for l in output.splitlines() if l.strip()]
+
+    def benchmark(self, command: str, runs: int = 3) -> dict:
+        """Run command multiple times and return min/max/avg elapsed times."""
+        import time as _time
+        times = []
+        for _ in range(runs):
+            t0 = _time.perf_counter()
+            self.execute(command)
+            times.append(_time.perf_counter() - t0)
+        return {
+            "min":  round(min(times), 4),
+            "max":  round(max(times), 4),
+            "avg":  round(sum(times) / len(times), 4),
+            "runs": runs,
+        }
