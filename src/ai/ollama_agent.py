@@ -394,3 +394,11 @@ class OllamaAgent:
     def get_stop_sequences(self) -> list:
         """Return the configured stop sequences."""
         return getattr(self, "_stop_sequences", [])
+
+    def forget_last_n(self, n: int) -> int:
+        """Remove the last n non-system messages from history."""
+        non_system = [i for i, m in enumerate(self.messages) if m.get("role") != "system"]
+        to_remove  = set(non_system[-n:])
+        before = len(self.messages)
+        self.messages = [m for i, m in enumerate(self.messages) if i not in to_remove]
+        return before - len(self.messages)
