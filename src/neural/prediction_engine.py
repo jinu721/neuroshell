@@ -520,3 +520,13 @@ class NeuralPredictionEngine:
         """Return top n commands ranked by combined relevance score."""
         scored = [(cmd, self.combined_score(cmd)) for cmd in self._unigrams]
         return [cmd for cmd, _ in sorted(scored, key=lambda x: x[1], reverse=True)[:n]]
+
+    def build_trie(self) -> dict:
+        """Build a prefix trie from known commands for fast lookup."""
+        trie = {}
+        for cmd in self._unigrams:
+            node = trie
+            for ch in cmd:
+                node = node.setdefault(ch, {})
+            node["$"] = True
+        return trie
