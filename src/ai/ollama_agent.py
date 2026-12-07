@@ -402,3 +402,10 @@ class OllamaAgent:
         before = len(self.messages)
         self.messages = [m for i, m in enumerate(self.messages) if i not in to_remove]
         return before - len(self.messages)
+
+    def inject_tool_result(self, tool_name: str, result: str) -> None:
+        """Inject a tool execution result as a system message."""
+        self.messages.append({
+            "role":    "system",
+            "content": f"[Tool: {tool_name}] Result:\n{result}"
+        })
