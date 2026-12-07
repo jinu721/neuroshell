@@ -456,3 +456,15 @@ class ConfigLoader:
         def replacer(m):
             return str(self._config.get(m.group(1), m.group(0)))
         return re.sub(r"\{(\w+)\}", replacer, template)
+
+    def get_nested_or_set(self, dotted_key: str, default) -> any:
+        """Return nested config value, setting it to default if absent."""
+        val = self.get_nested(dotted_key)
+        if val is None:
+            keys = dotted_key.split(".")
+            node = self._config
+            for k in keys[:-1]:
+                node = node.setdefault(k, {})
+            node[keys[-1]] = default
+            return default
+        return val
