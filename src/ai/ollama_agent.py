@@ -390,3 +390,7 @@ class OllamaAgent:
     def set_stop_sequences(self, sequences: list) -> None:
         """Set stop sequences to terminate generation early."""
         self._stop_sequences = sequences
+
+    def get_stop_sequences(self) -> list:
+        """Return the configured stop sequences."""
+        return getattr(self, "_stop_sequences", [])
