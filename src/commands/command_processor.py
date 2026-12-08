@@ -497,3 +497,8 @@ class CommandProcessor:
     def capture_stderr(self, command: str) -> str:
         """Execute command and return only stderr output."""
         return self.execute(command).get("error", "")
+
+    def is_executable(self, name: str) -> bool:
+        """Return True if name is an executable found on PATH."""
+        import shutil
+        return shutil.which(name) is not None
