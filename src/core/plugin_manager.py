@@ -414,3 +414,10 @@ class PluginManager:
     def plugin_dir_exists(self) -> bool:
         """Return True if the configured plugin directory exists on disk."""
         return self.plugin_dir.exists()
+
+    def ensure_plugin_dir(self) -> bool:
+        """Create the plugin directory if it does not exist."""
+        if not self.plugin_dir.exists():
+            self.plugin_dir.mkdir(parents=True, exist_ok=True)
+            return True
+        return False
