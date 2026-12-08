@@ -553,3 +553,14 @@ class NeuralPredictionEngine:
                 added += 1
         self._cache.clear()
         return added
+
+    def prediction_report(self) -> str:
+        """Return a formatted text report of prediction engine state."""
+        return (
+            f"NeuralPredictionEngine Report\n"
+            f"  Vocabulary size : {self.vocabulary_size()}\n"
+            f"  Bigram pairs    : {self.bigram_count()}\n"
+            f"  History entries : {len(self.command_history)}\n"
+            f"  Success rate    : {self.success_rate:.1%}\n"
+            f"  Cache size      : {len(self._cache)}\n"
+        )
