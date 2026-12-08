@@ -424,3 +424,11 @@ class OllamaAgent:
         if hasattr(self, "_stop_sequences") and self._stop_sequences:
             payload.setdefault("options", {})["stop"] = self._stop_sequences
         return payload
+
+    def role_counts(self) -> dict:
+        """Return message count per role in the conversation."""
+        counts = {}
+        for m in self.messages:
+            role = m.get("role", "unknown")
+            counts[role] = counts.get(role, 0) + 1
+        return counts
