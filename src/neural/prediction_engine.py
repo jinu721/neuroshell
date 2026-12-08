@@ -564,3 +564,9 @@ class NeuralPredictionEngine:
             f"  Success rate    : {self.success_rate:.1%}\n"
             f"  Cache size      : {len(self._cache)}\n"
         )
+
+    def weight_decay_all(self, factor: float = 0.95) -> None:
+        """Apply multiplicative decay to all command weights."""
+        for cmd in list(self._unigrams):
+            self._unigrams[cmd] = max(1, int(self._unigrams[cmd] * factor))
+        self._cache.clear()
