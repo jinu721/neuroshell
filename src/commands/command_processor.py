@@ -489,3 +489,7 @@ class CommandProcessor:
         """Return the absolute, normalized path string."""
         import os
         return os.path.abspath(os.path.expanduser(path))
+
+    def run_as_user(self, command: str, user: str) -> dict:
+        """Execute command as a different user using sudo -u."""
+        return self.execute(f"sudo -u {user} {command}")
