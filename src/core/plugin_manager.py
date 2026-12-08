@@ -402,3 +402,7 @@ class PluginManager:
         """Raise RuntimeError if the named plugin is not loaded."""
         if plugin_name not in self.plugins:
             raise RuntimeError(f"Plugin '{plugin_name}' is not loaded.")
+
+    def get_all(self) -> dict:
+        """Return a copy of the full plugins registry dict."""
+        return dict(self.plugins)
