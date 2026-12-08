@@ -543,3 +543,13 @@ class NeuralPredictionEngine:
     def commands_no_args(self) -> list:
         """Return known single-word commands with no arguments."""
         return [cmd for cmd in self._unigrams if " " not in cmd.strip()]
+
+    def extend_vocabulary(self, word_list: list) -> int:
+        """Add a list of commands to the model; returns count added."""
+        added = 0
+        for cmd in word_list:
+            if self._is_clean_command(cmd) and cmd not in self._unigrams:
+                self._unigrams[cmd] += 1
+                added += 1
+        self._cache.clear()
+        return added
