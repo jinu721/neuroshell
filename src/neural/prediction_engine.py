@@ -539,3 +539,7 @@ class NeuralPredictionEngine:
             return [cmd for cmd in self._unigrams if rx.search(cmd)]
         except re.error:
             return []
+
+    def commands_no_args(self) -> list:
+        """Return known single-word commands with no arguments."""
+        return [cmd for cmd in self._unigrams if " " not in cmd.strip()]
