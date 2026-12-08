@@ -507,3 +507,17 @@ class CommandProcessor:
         """Build a command string with env vars prepended inline."""
         prefix = " ".join(f"{k}={v}" for k, v in env.items())
         return f"{prefix} {command}" if prefix else command
+
+    def run_with_input(self, command: str, stdin_data: str) -> dict:
+        """Execute command with data piped to its stdin."""
+        import subprocess, os
+        try:
+            r = subprocess.run(
+                command, shell=True, input=stdin_data,
+                capture_output=True, text=True,
+                timeout=self.DEFAULT_TIMEOUT, env=os.environ.copy()
+            )
+            return {"success": r.returncode == 0,
+                    "output": r.stdout, "error": r.stderr}
+        except Exception as e:
+            return {"success": False, "output": "", "error": str(e)}
