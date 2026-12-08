@@ -505,3 +505,11 @@ class ConfigLoader:
         before = len(self._config)
         self.defaults(data)
         return len(self._config) - before
+
+    def count_by_type(self) -> dict:
+        """Return counts of values grouped by their Python type name."""
+        counts = {}
+        for v in self._config.values():
+            t = type(v).__name__
+            counts[t] = counts.get(t, 0) + 1
+        return counts
