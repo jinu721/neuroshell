@@ -409,3 +409,7 @@ class OllamaAgent:
             "role":    "system",
             "content": f"[Tool: {tool_name}] Result:\n{result}"
         })
+
+    def ping(self) -> bool:
+        """Return True if Ollama responds to a lightweight health check."""
+        return self.is_ollama_running()
