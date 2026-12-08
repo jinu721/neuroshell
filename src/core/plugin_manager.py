@@ -410,3 +410,7 @@ class PluginManager:
     def run_hook(self, plugin_name: str, hook: str, *args) -> any:
         """Run a lifecycle hook method on a specific plugin if it exists."""
         return self.call(plugin_name, f"hook_{hook}", *args)
+
+    def plugin_dir_exists(self) -> bool:
+        """Return True if the configured plugin directory exists on disk."""
+        return self.plugin_dir.exists()
