@@ -513,3 +513,14 @@ class ConfigLoader:
             t = type(v).__name__
             counts[t] = counts.get(t, 0) + 1
         return counts
+
+    def strip_values(self) -> int:
+        """Strip whitespace from all string config values in-place."""
+        count = 0
+        for k, v in self._config.items():
+            if isinstance(v, str):
+                stripped = v.strip()
+                if stripped != v:
+                    self._config[k] = stripped
+                    count += 1
+        return count
