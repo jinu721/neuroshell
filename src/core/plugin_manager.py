@@ -406,3 +406,7 @@ class PluginManager:
     def get_all(self) -> dict:
         """Return a copy of the full plugins registry dict."""
         return dict(self.plugins)
+
+    def run_hook(self, plugin_name: str, hook: str, *args) -> any:
+        """Run a lifecycle hook method on a specific plugin if it exists."""
+        return self.call(plugin_name, f"hook_{hook}", *args)
