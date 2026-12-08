@@ -493,3 +493,15 @@ class ConfigLoader:
         """Return config value, falling back to env var, then default."""
         import os
         return self._config.get(key) or os.environ.get(env_var) or default
+
+    def apply_defaults_from_file(self, path: str) -> int:
+        """Load a JSON file and apply its values as defaults (no overwrite)."""
+        import json
+        from pathlib import Path
+        p = Path(path)
+        if not p.exists():
+            return 0
+        data = json.loads(p.read_text())
+        before = len(self._config)
+        self.defaults(data)
+        return len(self._config) - before
