@@ -570,3 +570,7 @@ class NeuralPredictionEngine:
         for cmd in list(self._unigrams):
             self._unigrams[cmd] = max(1, int(self._unigrams[cmd] * factor))
         self._cache.clear()
+
+    def commands_seen_once(self) -> list:
+        """Return commands that appear exactly once in history."""
+        return [cmd for cmd, cnt in self._unigrams.items() if cnt == 1]
