@@ -432,3 +432,7 @@ class OllamaAgent:
             role = m.get("role", "unknown")
             counts[role] = counts.get(role, 0) + 1
         return counts
+
+    def filter_messages(self, role: str) -> list:
+        """Return all messages matching the given role."""
+        return [m for m in self.messages if m.get("role") == role]
