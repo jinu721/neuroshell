@@ -493,3 +493,7 @@ class CommandProcessor:
     def run_as_user(self, command: str, user: str) -> dict:
         """Execute command as a different user using sudo -u."""
         return self.execute(f"sudo -u {user} {command}")
+
+    def capture_stderr(self, command: str) -> str:
+        """Execute command and return only stderr output."""
+        return self.execute(command).get("error", "")
