@@ -488,3 +488,8 @@ class ConfigLoader:
     def audit_log(self) -> list:
         """Return a list of all set/delete operations recorded this session."""
         return list(getattr(self, "_audit", []))
+
+    def get_with_env_fallback(self, key: str, env_var: str, default=None):
+        """Return config value, falling back to env var, then default."""
+        import os
+        return self._config.get(key) or os.environ.get(env_var) or default
