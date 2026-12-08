@@ -502,3 +502,8 @@ class CommandProcessor:
         """Return True if name is an executable found on PATH."""
         import shutil
         return shutil.which(name) is not None
+
+    def prepend_env(self, env: dict, command: str) -> str:
+        """Build a command string with env vars prepended inline."""
+        prefix = " ".join(f"{k}={v}" for k, v in env.items())
+        return f"{prefix} {command}" if prefix else command
