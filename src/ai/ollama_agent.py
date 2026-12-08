@@ -413,3 +413,14 @@ class OllamaAgent:
     def ping(self) -> bool:
         """Return True if Ollama responds to a lightweight health check."""
         return self.is_ollama_running()
+
+    def build_payload(self, messages: list) -> dict:
+        """Build the Ollama API request payload dict."""
+        payload = {"model": self.model, "messages": messages, "stream": True}
+        if hasattr(self, "_temperature"):
+            payload.setdefault("options", {})["temperature"] = self._temperature
+        if hasattr(self, "_max_tokens"):
+            payload.setdefault("options", {})["num_predict"] = self._max_tokens
+        if hasattr(self, "_stop_sequences") and self._stop_sequences:
+            payload.setdefault("options", {})["stop"] = self._stop_sequences
+        return payload
