@@ -526,3 +526,8 @@ class CommandProcessor:
         """Return an environment variable value with optional default."""
         import os
         return os.environ.get(name, default)
+
+    def set_env_var(self, name: str, value: str) -> None:
+        """Set an environment variable for this process."""
+        import os
+        os.environ[name] = value
