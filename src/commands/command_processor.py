@@ -545,3 +545,10 @@ class CommandProcessor:
         import os
         return {k: v for k, v in os.environ.items()
                 if k.startswith(prefix)} if prefix else dict(os.environ)
+
+    def summarize_history(self) -> dict:
+        """Return a summary of session execution history."""
+        total   = len(self._session_history)
+        unique  = len(set(self._session_history))
+        return {"total": total, "unique": unique,
+                "most_recent": self._session_history[-1] if total else ""}
