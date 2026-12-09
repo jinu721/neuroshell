@@ -538,3 +538,10 @@ class ConfigLoader:
     def as_flat_list(self) -> list:
         """Return all key-value pairs as a flat [(key, value)] list."""
         return list(self._config.items())
+
+    def get_url(self, key: str, default: str = "") -> str:
+        """Return config value validated as a URL string."""
+        val = self._config.get(key, default)
+        if isinstance(val, str) and val.startswith(("http://", "https://")):
+            return val
+        return default
