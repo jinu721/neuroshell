@@ -539,3 +539,9 @@ class CommandProcessor:
             del os.environ[name]
             return True
         return False
+
+    def list_env_vars(self, prefix: str = "") -> dict:
+        """Return environment variables optionally filtered by prefix."""
+        import os
+        return {k: v for k, v in os.environ.items()
+                if k.startswith(prefix)} if prefix else dict(os.environ)
