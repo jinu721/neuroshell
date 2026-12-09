@@ -458,3 +458,8 @@ class OllamaAgent:
             if m.get("role") == "assistant":
                 words.extend(m.get("content", "").lower().split())
         return dict(Counter(words).most_common(20))
+
+    def set_persona(self, name: str, description: str) -> None:
+        """Set a named persona by updating the system prompt."""
+        prompt = f"You are {name}. {description}"
+        self.set_system_prompt(prompt)
