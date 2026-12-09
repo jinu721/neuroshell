@@ -529,3 +529,8 @@ class ConfigLoader:
         """Return config value only if it's in the allowed choices list."""
         val = self._config.get(key, default)
         return val if val in choices else default
+
+    def get_non_empty(self, key: str, default: str = "") -> str:
+        """Return config string value only if non-empty, else default."""
+        val = self._config.get(key, default)
+        return val if isinstance(val, str) and val.strip() else default
