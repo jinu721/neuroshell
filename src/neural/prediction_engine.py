@@ -574,3 +574,7 @@ class NeuralPredictionEngine:
     def commands_seen_once(self) -> list:
         """Return commands that appear exactly once in history."""
         return [cmd for cmd, cnt in self._unigrams.items() if cnt == 1]
+
+    def max_frequency(self) -> int:
+        """Return the highest frequency count in the unigram model."""
+        return max(self._unigrams.values()) if self._unigrams else 0
