@@ -598,3 +598,12 @@ class NeuralPredictionEngine:
         self._unigrams[target_cmd] += self._unigrams.pop(source_cmd)
         self._cache.clear()
         return True
+
+    def commands_with_subcommands(self) -> dict:
+        """Group commands by base word to show available subcommands."""
+        result = {}
+        for cmd in self._unigrams:
+            parts = cmd.split()
+            if len(parts) >= 2:
+                result.setdefault(parts[0], []).append(" ".join(parts[1:]))
+        return result
