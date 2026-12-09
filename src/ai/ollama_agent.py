@@ -443,3 +443,9 @@ class OllamaAgent:
         if self.messages:
             new_agent.messages = [self.messages[0].copy()]
         return new_agent
+
+    def merge_context(self, other: "OllamaAgent") -> None:
+        """Append non-system messages from another agent into this history."""
+        for msg in other.messages:
+            if msg.get("role") != "system":
+                self.messages.append(msg.copy())
