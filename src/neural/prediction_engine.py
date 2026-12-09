@@ -578,3 +578,10 @@ class NeuralPredictionEngine:
     def max_frequency(self) -> int:
         """Return the highest frequency count in the unigram model."""
         return max(self._unigrams.values()) if self._unigrams else 0
+
+    def normalize_frequencies(self) -> dict:
+        """Return frequencies normalized to 0.0-1.0 range."""
+        total = sum(self._unigrams.values())
+        if total == 0:
+            return {}
+        return {cmd: cnt / total for cmd, cnt in self._unigrams.items()}
