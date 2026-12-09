@@ -521,3 +521,8 @@ class CommandProcessor:
                     "output": r.stdout, "error": r.stderr}
         except Exception as e:
             return {"success": False, "output": "", "error": str(e)}
+
+    def get_env_var(self, name: str, default: str = "") -> str:
+        """Return an environment variable value with optional default."""
+        import os
+        return os.environ.get(name, default)
