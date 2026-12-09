@@ -607,3 +607,7 @@ class NeuralPredictionEngine:
             if len(parts) >= 2:
                 result.setdefault(parts[0], []).append(" ".join(parts[1:]))
         return result
+
+    def set_last_command(self, cmd: str) -> None:
+        """Manually set the last command for bigram-based suggestions."""
+        self._last_command = cmd
