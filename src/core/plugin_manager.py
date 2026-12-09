@@ -440,3 +440,8 @@ class PluginManager:
             "not_loaded":   sorted(on_disk - loaded),
             "missing_file": sorted(loaded - on_disk),
         }
+
+    def load_missing(self) -> dict:
+        """Load all plugins on disk that are not yet loaded."""
+        return {name: self.safe_load(name)
+                for name in self.diff_disk().get("not_loaded", [])}
