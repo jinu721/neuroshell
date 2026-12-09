@@ -436,3 +436,10 @@ class OllamaAgent:
     def filter_messages(self, role: str) -> list:
         """Return all messages matching the given role."""
         return [m for m in self.messages if m.get("role") == role]
+
+    def clone(self) -> "OllamaAgent":
+        """Return a new OllamaAgent with the same model and system prompt."""
+        new_agent = OllamaAgent(model=self.model)
+        if self.messages:
+            new_agent.messages = [self.messages[0].copy()]
+        return new_agent
