@@ -585,3 +585,8 @@ class NeuralPredictionEngine:
         if total == 0:
             return {}
         return {cmd: cnt / total for cmd, cnt in self._unigrams.items()}
+
+    def commands_in_range(self, min_freq: int, max_freq: int) -> list:
+        """Return commands whose frequency falls within [min_freq, max_freq]."""
+        return [cmd for cmd, cnt in self._unigrams.items()
+                if min_freq <= cnt <= max_freq]
