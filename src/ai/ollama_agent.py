@@ -449,3 +449,12 @@ class OllamaAgent:
         for msg in other.messages:
             if msg.get("role") != "system":
                 self.messages.append(msg.copy())
+
+    def word_frequency(self) -> dict:
+        """Count word frequency across all assistant messages."""
+        from collections import Counter
+        words = []
+        for m in self.messages:
+            if m.get("role") == "assistant":
+                words.extend(m.get("content", "").lower().split())
+        return dict(Counter(words).most_common(20))
