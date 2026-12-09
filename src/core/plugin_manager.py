@@ -421,3 +421,13 @@ class PluginManager:
             self.plugin_dir.mkdir(parents=True, exist_ok=True)
             return True
         return False
+
+    def status(self) -> dict:
+        """Return a full status report of the plugin manager."""
+        return {
+            "plugin_dir":    str(self.plugin_dir),
+            "dir_exists":    self.plugin_dir_exists(),
+            "loaded_count":  len(self.plugins),
+            "loaded_names":  self.list_loaded(),
+            "on_disk":       self.discover(),
+        }
