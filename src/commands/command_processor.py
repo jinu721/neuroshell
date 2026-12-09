@@ -531,3 +531,11 @@ class CommandProcessor:
         """Set an environment variable for this process."""
         import os
         os.environ[name] = value
+
+    def unset_env_var(self, name: str) -> bool:
+        """Remove an environment variable; returns False if not set."""
+        import os
+        if name in os.environ:
+            del os.environ[name]
+            return True
+        return False
