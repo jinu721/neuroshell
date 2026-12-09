@@ -524,3 +524,8 @@ class ConfigLoader:
                     self._config[k] = stripped
                     count += 1
         return count
+
+    def get_enum(self, key: str, choices: list, default=None):
+        """Return config value only if it's in the allowed choices list."""
+        val = self._config.get(key, default)
+        return val if val in choices else default
