@@ -431,3 +431,12 @@ class PluginManager:
             "loaded_names":  self.list_loaded(),
             "on_disk":       self.discover(),
         }
+
+    def diff_disk(self) -> dict:
+        """Return plugins on disk but not loaded, and loaded but not on disk."""
+        on_disk  = set(self.discover())
+        loaded   = set(self.plugins.keys())
+        return {
+            "not_loaded":   sorted(on_disk - loaded),
+            "missing_file": sorted(loaded - on_disk),
+        }
