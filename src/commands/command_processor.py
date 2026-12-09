@@ -552,3 +552,7 @@ class CommandProcessor:
         unique  = len(set(self._session_history))
         return {"total": total, "unique": unique,
                 "most_recent": self._session_history[-1] if total else ""}
+
+    def search_history(self, keyword: str) -> list:
+        """Return session history entries containing keyword."""
+        return [cmd for cmd in self._session_history if keyword in cmd]
