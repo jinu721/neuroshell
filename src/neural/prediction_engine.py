@@ -590,3 +590,11 @@ class NeuralPredictionEngine:
         """Return commands whose frequency falls within [min_freq, max_freq]."""
         return [cmd for cmd, cnt in self._unigrams.items()
                 if min_freq <= cnt <= max_freq]
+
+    def transfer_weights(self, source_cmd: str, target_cmd: str) -> bool:
+        """Move frequency weight from source to target command."""
+        if source_cmd not in self._unigrams:
+            return False
+        self._unigrams[target_cmd] += self._unigrams.pop(source_cmd)
+        self._cache.clear()
+        return True
