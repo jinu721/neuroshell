@@ -534,3 +534,7 @@ class ConfigLoader:
         """Return config string value only if non-empty, else default."""
         val = self._config.get(key, default)
         return val if isinstance(val, str) and val.strip() else default
+
+    def as_flat_list(self) -> list:
+        """Return all key-value pairs as a flat [(key, value)] list."""
+        return list(self._config.items())
