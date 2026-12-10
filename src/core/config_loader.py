@@ -550,3 +550,7 @@ class ConfigLoader:
         """Return config int value, ensuring it is positive (>0)."""
         val = self.get_int(key, default)
         return val if val > 0 else default
+
+    def get_clamped_float(self, key: str, lo: float, hi: float, default: float = 0.0) -> float:
+        """Return config float clamped to [lo, hi] range."""
+        return max(lo, min(hi, self.get_float(key, default)))
