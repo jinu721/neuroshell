@@ -481,3 +481,7 @@ class OllamaAgent:
         content = p.read_text(errors="replace")
         self.inject_system_note(f"[Context from {p.name}]\n{content}")
         return True
+
+    def set_language(self, lang: str) -> None:
+        """Instruct the AI to respond in a specific language."""
+        self.inject_system_note(f"Always respond in {lang}.")
