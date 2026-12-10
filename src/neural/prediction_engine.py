@@ -619,3 +619,8 @@ class NeuralPredictionEngine:
     def commands_sorted_by_freq(self) -> list:
         """Return commands sorted by frequency descending."""
         return [cmd for cmd, _ in self._unigrams.most_common()]
+
+    def top_n_percent(self, percent: float = 0.1) -> list:
+        """Return top percent fraction of commands by frequency."""
+        n = max(1, int(len(self._unigrams) * percent))
+        return [cmd for cmd, _ in self._unigrams.most_common(n)]
