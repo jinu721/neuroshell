@@ -615,3 +615,7 @@ class NeuralPredictionEngine:
     def commands_sorted_alpha(self) -> list:
         """Return all known commands sorted alphabetically."""
         return sorted(self._unigrams.keys())
+
+    def commands_sorted_by_freq(self) -> list:
+        """Return commands sorted by frequency descending."""
+        return [cmd for cmd, _ in self._unigrams.most_common()]
