@@ -554,3 +554,8 @@ class ConfigLoader:
     def get_clamped_float(self, key: str, lo: float, hi: float, default: float = 0.0) -> float:
         """Return config float clamped to [lo, hi] range."""
         return max(lo, min(hi, self.get_float(key, default)))
+
+    def get_trimmed(self, key: str, default: str = "") -> str:
+        """Return string config value with leading/trailing whitespace removed."""
+        return self._config.get(key, default).strip() if isinstance(
+            self._config.get(key, default), str) else default
