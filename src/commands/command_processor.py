@@ -556,3 +556,9 @@ class CommandProcessor:
     def search_history(self, keyword: str) -> list:
         """Return session history entries containing keyword."""
         return [cmd for cmd in self._session_history if keyword in cmd]
+
+    def clear_aliases(self) -> int:
+        """Remove all registered aliases; returns count removed."""
+        count = len(self._aliases)
+        self._aliases.clear()
+        return count
