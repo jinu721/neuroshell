@@ -452,3 +452,7 @@ class PluginManager:
             return False
         self.plugins[new_name] = self.plugins.pop(old_name)
         return True
+
+    def freeze(self) -> list:
+        """Return an immutable snapshot of currently loaded plugin names."""
+        return tuple(self.plugins.keys())
