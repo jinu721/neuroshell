@@ -456,3 +456,12 @@ class PluginManager:
     def freeze(self) -> list:
         """Return an immutable snapshot of currently loaded plugin names."""
         return tuple(self.plugins.keys())
+
+    def touch_plugin(self, plugin_name: str) -> bool:
+        """Create an empty plugin file on disk if it doesn't exist."""
+        p = self.plugin_dir / f"{plugin_name}.py"
+        if not p.exists():
+            self.plugin_dir.mkdir(parents=True, exist_ok=True)
+            p.write_text(f'"""Auto-created plugin: {plugin_name}"""\n')
+            return True
+        return False
