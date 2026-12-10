@@ -571,3 +571,8 @@ class CommandProcessor:
     def run_silent(self, command: str) -> bool:
         """Execute command suppressing all output; return success bool."""
         return self.execute(command).get("success", False)
+
+    def get_home_dir(self) -> str:
+        """Return the current user's home directory path."""
+        import os
+        return os.path.expanduser("~")
