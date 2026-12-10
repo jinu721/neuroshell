@@ -624,3 +624,8 @@ class NeuralPredictionEngine:
         """Return top percent fraction of commands by frequency."""
         n = max(1, int(len(self._unigrams) * percent))
         return [cmd for cmd, _ in self._unigrams.most_common(n)]
+
+    def commands_with_numbers(self) -> list:
+        """Return known commands that contain numeric arguments."""
+        import re
+        return [cmd for cmd in self._unigrams if re.search(r'\d', cmd)]
