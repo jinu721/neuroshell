@@ -562,3 +562,8 @@ class CommandProcessor:
         count = len(self._aliases)
         self._aliases.clear()
         return count
+
+    def import_aliases(self, alias_map: dict) -> int:
+        """Bulk-import a dict of name->command aliases."""
+        self._aliases.update(alias_map)
+        return len(alias_map)
