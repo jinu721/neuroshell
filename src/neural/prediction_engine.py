@@ -629,3 +629,8 @@ class NeuralPredictionEngine:
         """Return known commands that contain numeric arguments."""
         import re
         return [cmd for cmd in self._unigrams if re.search(r'\d', cmd)]
+
+    def commands_containing_path(self) -> list:
+        """Return known commands that reference filesystem paths."""
+        return [cmd for cmd in self._unigrams
+                if "/" in cmd or cmd.startswith("~")]
