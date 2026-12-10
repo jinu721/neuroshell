@@ -471,3 +471,13 @@ class OllamaAgent:
     def disable_auto_trim(self) -> None:
         """Disable automatic conversation history trimming."""
         self._auto_trim = None
+
+    def add_context_file(self, path: str) -> bool:
+        """Read a file and inject its contents as a system context message."""
+        from pathlib import Path
+        p = Path(path)
+        if not p.exists():
+            return False
+        content = p.read_text(errors="replace")
+        self.inject_system_note(f"[Context from {p.name}]\n{content}")
+        return True
