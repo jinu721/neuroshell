@@ -611,3 +611,7 @@ class NeuralPredictionEngine:
     def set_last_command(self, cmd: str) -> None:
         """Manually set the last command for bigram-based suggestions."""
         self._last_command = cmd
+
+    def commands_sorted_alpha(self) -> list:
+        """Return all known commands sorted alphabetically."""
+        return sorted(self._unigrams.keys())
