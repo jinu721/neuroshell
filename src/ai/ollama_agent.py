@@ -467,3 +467,7 @@ class OllamaAgent:
     def enable_auto_trim(self, max_messages: int = 40) -> None:
         """Enable automatic trimming when history exceeds max_messages."""
         self._auto_trim = max_messages
+
+    def disable_auto_trim(self) -> None:
+        """Disable automatic conversation history trimming."""
+        self._auto_trim = None
