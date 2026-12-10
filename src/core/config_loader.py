@@ -545,3 +545,8 @@ class ConfigLoader:
         if isinstance(val, str) and val.startswith(("http://", "https://")):
             return val
         return default
+
+    def get_positive_int(self, key: str, default: int = 1) -> int:
+        """Return config int value, ensuring it is positive (>0)."""
+        val = self.get_int(key, default)
+        return val if val > 0 else default
