@@ -559,3 +559,8 @@ class ConfigLoader:
         """Return string config value with leading/trailing whitespace removed."""
         return self._config.get(key, default).strip() if isinstance(
             self._config.get(key, default), str) else default
+
+    def get_lower(self, key: str, default: str = "") -> str:
+        """Return string config value lowercased."""
+        val = self._config.get(key, default)
+        return val.lower() if isinstance(val, str) else default
