@@ -445,3 +445,10 @@ class PluginManager:
         """Load all plugins on disk that are not yet loaded."""
         return {name: self.safe_load(name)
                 for name in self.diff_disk().get("not_loaded", [])}
+
+    def rename(self, old_name: str, new_name: str) -> bool:
+        """Rename a loaded plugin in the registry without reloading."""
+        if old_name not in self.plugins:
+            return False
+        self.plugins[new_name] = self.plugins.pop(old_name)
+        return True
