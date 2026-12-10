@@ -567,3 +567,7 @@ class CommandProcessor:
         """Bulk-import a dict of name->command aliases."""
         self._aliases.update(alias_map)
         return len(alias_map)
+
+    def run_silent(self, command: str) -> bool:
+        """Execute command suppressing all output; return success bool."""
+        return self.execute(command).get("success", False)
