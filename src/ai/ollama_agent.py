@@ -463,3 +463,7 @@ class OllamaAgent:
         """Set a named persona by updating the system prompt."""
         prompt = f"You are {name}. {description}"
         self.set_system_prompt(prompt)
+
+    def enable_auto_trim(self, max_messages: int = 40) -> None:
+        """Enable automatic trimming when history exceeds max_messages."""
+        self._auto_trim = max_messages
