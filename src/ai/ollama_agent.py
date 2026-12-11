@@ -489,3 +489,7 @@ class OllamaAgent:
     def set_response_format(self, fmt: str) -> None:
         """Hint to the AI to use a specific response format (json, markdown, etc)."""
         self.inject_system_note(f"Format all responses as: {fmt}")
+
+    def request_concise(self) -> None:
+        """Instruct the AI to keep responses brief and to the point."""
+        self.inject_system_note("Be concise. Keep responses under 3 sentences unless more detail is explicitly needed.")
