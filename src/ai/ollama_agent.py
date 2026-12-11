@@ -493,3 +493,7 @@ class OllamaAgent:
     def request_concise(self) -> None:
         """Instruct the AI to keep responses brief and to the point."""
         self.inject_system_note("Be concise. Keep responses under 3 sentences unless more detail is explicitly needed.")
+
+    def request_step_by_step(self) -> None:
+        """Instruct the AI to reason step by step before answering."""
+        self.inject_system_note("Think step by step before giving your final answer.")
