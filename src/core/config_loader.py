@@ -576,3 +576,14 @@ class ConfigLoader:
         if isinstance(val, list):
             return [str(v).strip() for v in val]
         return [v.strip() for v in str(val).split(sep) if v.strip()]
+
+    def get_json_value(self, key: str, default=None):
+        """Parse a config string value as JSON and return the result."""
+        import json
+        val = self._config.get(key)
+        if val is None:
+            return default
+        try:
+            return json.loads(val) if isinstance(val, str) else val
+        except json.JSONDecodeError:
+            return default
