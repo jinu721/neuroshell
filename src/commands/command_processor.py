@@ -576,3 +576,8 @@ class CommandProcessor:
         """Return the current user's home directory path."""
         import os
         return os.path.expanduser("~")
+
+    def resolve_command(self, command: str) -> str:
+        """Resolve aliases and expand paths in a command string."""
+        resolved = self._resolve_alias(command)
+        return self.expand_path(resolved)
