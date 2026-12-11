@@ -470,3 +470,7 @@ class PluginManager:
         """Run a lifecycle hook on every loaded plugin."""
         return {name: self.run_hook(name, hook, *args)
                 for name in self.plugins}
+
+    def plugins_with_hook(self, hook: str) -> list:
+        """Return names of plugins that implement a specific hook."""
+        return self.find(f"hook_{hook}")
