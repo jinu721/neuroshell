@@ -588,3 +588,7 @@ class CommandProcessor:
         if not result.get("success"):
             raise RuntimeError(result.get("error", "command failed"))
         return result.get("output", "")
+
+    def run_all(self, commands: list) -> list:
+        """Run all commands regardless of success; return all results."""
+        return [self.execute(cmd) for cmd in commands]
