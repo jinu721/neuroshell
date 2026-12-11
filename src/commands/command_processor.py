@@ -604,3 +604,7 @@ class CommandProcessor:
         for line in proc.stdout:
             yield line.rstrip()
         proc.wait()
+
+    def run_in_shell(self, command: str, shell: str = "bash") -> dict:
+        """Execute command explicitly through a named shell binary."""
+        return self.execute(f"{shell} -c {self.quote_arg(command)}")
