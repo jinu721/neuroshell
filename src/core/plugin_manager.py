@@ -465,3 +465,8 @@ class PluginManager:
             p.write_text(f'"""Auto-created plugin: {plugin_name}"""\n')
             return True
         return False
+
+    def run_all_hooks(self, hook: str, *args) -> dict:
+        """Run a lifecycle hook on every loaded plugin."""
+        return {name: self.run_hook(name, hook, *args)
+                for name in self.plugins}
