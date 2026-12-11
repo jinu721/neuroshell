@@ -660,3 +660,8 @@ class NeuralPredictionEngine:
                 first_char = remainder[0]
                 tree.setdefault(first_char, []).append(cmd)
         return tree
+
+    def commands_by_word_count(self, word_count: int) -> list:
+        """Return commands with exactly word_count space-separated tokens."""
+        return [cmd for cmd in self._unigrams
+                if len(cmd.split()) == word_count]
