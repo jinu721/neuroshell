@@ -649,3 +649,14 @@ class NeuralPredictionEngine:
         """Return commands added to history after a Unix timestamp."""
         return [e["command"] for e in self.command_history
                 if e.get("timestamp", 0) > timestamp]
+
+    def get_completion_tree(self, partial: str) -> dict:
+        """Build a tree of possible completions from a partial command."""
+        matches = self.get_prefix_matches(partial)
+        tree = {}
+        for cmd in matches:
+            remainder = cmd[len(partial):]
+            if remainder:
+                first_char = remainder[0]
+                tree.setdefault(first_char, []).append(cmd)
+        return tree
