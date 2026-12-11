@@ -564,3 +564,8 @@ class ConfigLoader:
         """Return string config value lowercased."""
         val = self._config.get(key, default)
         return val.lower() if isinstance(val, str) else default
+
+    def get_upper(self, key: str, default: str = "") -> str:
+        """Return string config value uppercased."""
+        val = self._config.get(key, default)
+        return val.upper() if isinstance(val, str) else default
