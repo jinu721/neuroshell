@@ -587,3 +587,10 @@ class ConfigLoader:
             return json.loads(val) if isinstance(val, str) else val
         except json.JSONDecodeError:
             return default
+
+    def coerce(self, key: str, type_fn, default=None):
+        """Return config value coerced with type_fn, using default on error."""
+        try:
+            return type_fn(self._config[key])
+        except (KeyError, TypeError, ValueError):
+            return default
