@@ -485,3 +485,7 @@ class OllamaAgent:
     def set_language(self, lang: str) -> None:
         """Instruct the AI to respond in a specific language."""
         self.inject_system_note(f"Always respond in {lang}.")
+
+    def set_response_format(self, fmt: str) -> None:
+        """Hint to the AI to use a specific response format (json, markdown, etc)."""
+        self.inject_system_note(f"Format all responses as: {fmt}")
