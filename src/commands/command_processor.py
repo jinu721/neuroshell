@@ -592,3 +592,15 @@ class CommandProcessor:
     def run_all(self, commands: list) -> list:
         """Run all commands regardless of success; return all results."""
         return [self.execute(cmd) for cmd in commands]
+
+    def stream_output(self, command: str):
+        """Yield output lines from a command as they are produced."""
+        import subprocess, os
+        proc = subprocess.Popen(
+            command, shell=True, stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT, text=True,
+            env=os.environ.copy(), cwd=os.getcwd()
+        )
+        for line in proc.stdout:
+            yield line.rstrip()
+        proc.wait()
