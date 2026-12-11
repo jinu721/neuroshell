@@ -665,3 +665,11 @@ class NeuralPredictionEngine:
         """Return commands with exactly word_count space-separated tokens."""
         return [cmd for cmd in self._unigrams
                 if len(cmd.split()) == word_count]
+
+    def checkpoint(self, label: str) -> dict:
+        """Save a named snapshot of current model stats for comparison."""
+        snap = self.snapshot()
+        snap["label"] = label
+        self._checkpoints = getattr(self, "_checkpoints", {})
+        self._checkpoints[label] = snap
+        return snap
