@@ -608,3 +608,8 @@ class CommandProcessor:
     def run_in_shell(self, command: str, shell: str = "bash") -> dict:
         """Execute command explicitly through a named shell binary."""
         return self.execute(f"{shell} -c {self.quote_arg(command)}")
+
+    def get_process_list(self) -> list:
+        """Return list of running process names via ps command."""
+        output = self.execute("ps -eo comm").get("output", "")
+        return [l.strip() for l in output.splitlines()[1:] if l.strip()]
