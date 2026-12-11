@@ -644,3 +644,8 @@ class NeuralPredictionEngine:
                 removed += 1
         self._cache.clear()
         return removed
+
+    def commands_updated_after(self, timestamp: float) -> list:
+        """Return commands added to history after a Unix timestamp."""
+        return [e["command"] for e in self.command_history
+                if e.get("timestamp", 0) > timestamp]
