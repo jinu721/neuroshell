@@ -634,3 +634,13 @@ class NeuralPredictionEngine:
         """Return known commands that reference filesystem paths."""
         return [cmd for cmd in self._unigrams
                 if "/" in cmd or cmd.startswith("~")]
+
+    def apply_stopwords(self, stopwords: list) -> int:
+        """Remove commands whose base word is in the stopwords list."""
+        removed = 0
+        for cmd in list(self._unigrams):
+            if cmd.split()[0] in stopwords:
+                del self._unigrams[cmd]
+                removed += 1
+        self._cache.clear()
+        return removed
