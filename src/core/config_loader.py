@@ -569,3 +569,10 @@ class ConfigLoader:
         """Return string config value uppercased."""
         val = self._config.get(key, default)
         return val.upper() if isinstance(val, str) else default
+
+    def get_stripped_list(self, key: str, sep: str = ",") -> list:
+        """Split config value by sep and strip each element."""
+        val = self._config.get(key, "")
+        if isinstance(val, list):
+            return [str(v).strip() for v in val]
+        return [v.strip() for v in str(val).split(sep) if v.strip()]
