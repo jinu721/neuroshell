@@ -497,3 +497,7 @@ class OllamaAgent:
     def request_step_by_step(self) -> None:
         """Instruct the AI to reason step by step before answering."""
         self.inject_system_note("Think step by step before giving your final answer.")
+
+    def set_output_language(self, language: str) -> None:
+        """Set the language the AI should output code examples in."""
+        self.inject_system_note(f"Output all code examples in {language}.")
