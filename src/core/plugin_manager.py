@@ -474,3 +474,7 @@ class PluginManager:
     def plugins_with_hook(self, hook: str) -> list:
         """Return names of plugins that implement a specific hook."""
         return self.find(f"hook_{hook}")
+
+    def audit(self) -> list:
+        """Return a list of load/unload operations performed this session."""
+        return list(getattr(self, "_audit_log", []))
