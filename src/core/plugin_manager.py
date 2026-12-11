@@ -478,3 +478,12 @@ class PluginManager:
     def audit(self) -> list:
         """Return a list of load/unload operations performed this session."""
         return list(getattr(self, "_audit_log", []))
+
+    def validate_all(self) -> dict:
+        """Check each loaded plugin for required attributes; return report."""
+        required = ["__version__", "__author__"]
+        report = {}
+        for name, mod in self.plugins.items():
+            missing = [attr for attr in required if not hasattr(mod, attr)]
+            report[name] = {"valid": not missing, "missing": missing}
+        return report
