@@ -581,3 +581,10 @@ class CommandProcessor:
         """Resolve aliases and expand paths in a command string."""
         resolved = self._resolve_alias(command)
         return self.expand_path(resolved)
+
+    def execute_checked(self, command: str) -> str:
+        """Run command and return output, raising on failure."""
+        result = self.execute(command)
+        if not result.get("success"):
+            raise RuntimeError(result.get("error", "command failed"))
+        return result.get("output", "")
