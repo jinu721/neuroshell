@@ -594,3 +594,7 @@ class ConfigLoader:
             return type_fn(self._config[key])
         except (KeyError, TypeError, ValueError):
             return default
+
+    def build_dsn(self, keys: list, sep: str = "/") -> str:
+        """Build a connection string from ordered config keys joined by sep."""
+        return sep.join(str(self._config.get(k, "")) for k in keys)
