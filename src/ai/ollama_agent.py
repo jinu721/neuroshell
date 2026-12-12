@@ -513,3 +513,7 @@ class OllamaAgent:
     def get_context_info(self, key: str, default=None):
         """Retrieve a specific key from the shell context info dict."""
         return self.context_info.get(key, default)
+
+    def add_error_context(self, error_msg: str) -> None:
+        """Inject an error message as context for the AI to diagnose."""
+        self.inject_system_note(f"[Error encountered]\n{error_msg}")
