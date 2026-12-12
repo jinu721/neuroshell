@@ -487,3 +487,9 @@ class PluginManager:
             missing = [attr for attr in required if not hasattr(mod, attr)]
             report[name] = {"valid": not missing, "missing": missing}
         return report
+
+    def get_or_load(self, plugin_name: str):
+        """Return loaded plugin or load it first if not present."""
+        if plugin_name not in self.plugins:
+            self.safe_load(plugin_name)
+        return self.plugins.get(plugin_name)
