@@ -635,3 +635,7 @@ class CommandProcessor:
                 return result
             _t.sleep(2 ** i)
         return result
+
+    def get_username(self) -> str:
+        """Return the current system username."""
+        return self.execute("whoami").get("output", "").strip()
