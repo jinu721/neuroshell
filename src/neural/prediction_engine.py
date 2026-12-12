@@ -685,3 +685,7 @@ class NeuralPredictionEngine:
         """Return known commands not present in the given list."""
         other_set = set(other)
         return [cmd for cmd in self._unigrams if cmd not in other_set]
+
+    def commands_with_env_vars(self) -> list:
+        """Return known commands that reference environment variables."""
+        return [cmd for cmd in self._unigrams if "$" in cmd]
