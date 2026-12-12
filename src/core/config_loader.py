@@ -598,3 +598,10 @@ class ConfigLoader:
     def build_dsn(self, keys: list, sep: str = "/") -> str:
         """Build a connection string from ordered config keys joined by sep."""
         return sep.join(str(self._config.get(k, "")) for k in keys)
+
+    def get_safe(self, key: str, default=None, expected_type=None):
+        """Return config value with optional type validation."""
+        val = self._config.get(key, default)
+        if expected_type and not isinstance(val, expected_type):
+            return default
+        return val
