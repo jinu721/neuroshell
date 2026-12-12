@@ -673,3 +673,10 @@ class NeuralPredictionEngine:
         self._checkpoints = getattr(self, "_checkpoints", {})
         self._checkpoints[label] = snap
         return snap
+
+    def diff_checkpoints(self, label_a: str, label_b: str) -> dict:
+        """Compare two named checkpoints and return the differences."""
+        checkpoints = getattr(self, "_checkpoints", {})
+        a = checkpoints.get(label_a, {})
+        b = checkpoints.get(label_b, {})
+        return {k: (a.get(k), b.get(k)) for k in set(a) | set(b) if a.get(k) != b.get(k)}
