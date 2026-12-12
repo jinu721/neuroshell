@@ -618,3 +618,9 @@ class ConfigLoader:
     def get_all_bools(self) -> dict:
         """Return only config entries whose values are booleans."""
         return {k: v for k, v in self._config.items() if isinstance(v, bool)}
+
+    def toggle_bool(self, key: str) -> bool:
+        """Flip a boolean config value; returns the new value."""
+        current = self.get_bool(key, False)
+        self._config[key] = not current
+        return not current
