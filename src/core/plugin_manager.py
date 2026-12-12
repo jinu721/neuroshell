@@ -493,3 +493,7 @@ class PluginManager:
         if plugin_name not in self.plugins:
             self.safe_load(plugin_name)
         return self.plugins.get(plugin_name)
+
+    def run_startup_hooks(self) -> dict:
+        """Run on_startup hook for all loaded plugins."""
+        return self.run_all_hooks("startup")
