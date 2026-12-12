@@ -689,3 +689,9 @@ class NeuralPredictionEngine:
     def commands_with_env_vars(self) -> list:
         """Return known commands that reference environment variables."""
         return [cmd for cmd in self._unigrams if "$" in cmd]
+
+    def average_word_count(self) -> float:
+        """Return the average number of words per known command."""
+        if not self._unigrams:
+            return 0.0
+        return sum(len(cmd.split()) for cmd in self._unigrams) / len(self._unigrams)
