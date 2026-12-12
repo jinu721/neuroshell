@@ -609,3 +609,8 @@ class ConfigLoader:
     def get_all_strings(self) -> dict:
         """Return only config entries whose values are strings."""
         return {k: v for k, v in self._config.items() if isinstance(v, str)}
+
+    def get_all_numbers(self) -> dict:
+        """Return only config entries whose values are int or float."""
+        return {k: v for k, v in self._config.items()
+                if isinstance(v, (int, float))}
