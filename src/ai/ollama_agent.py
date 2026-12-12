@@ -509,3 +509,7 @@ class OllamaAgent:
         for chunk in self.chat(prompt):
             full += chunk
         return full.strip()
+
+    def get_context_info(self, key: str, default=None):
+        """Retrieve a specific key from the shell context info dict."""
+        return self.context_info.get(key, default)
