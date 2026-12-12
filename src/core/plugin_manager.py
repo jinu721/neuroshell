@@ -501,3 +501,8 @@ class PluginManager:
     def run_shutdown_hooks(self) -> dict:
         """Run on_shutdown hook for all loaded plugins."""
         return self.run_all_hooks("shutdown")
+
+    def plugin_size(self, plugin_name: str) -> int:
+        """Return file size in bytes of a plugin's source file on disk."""
+        p = self.plugin_dir / f"{plugin_name}.py"
+        return p.stat().st_size if p.exists() else 0
