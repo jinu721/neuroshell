@@ -605,3 +605,7 @@ class ConfigLoader:
         if expected_type and not isinstance(val, expected_type):
             return default
         return val
+
+    def get_all_strings(self) -> dict:
+        """Return only config entries whose values are strings."""
+        return {k: v for k, v in self._config.items() if isinstance(v, str)}
