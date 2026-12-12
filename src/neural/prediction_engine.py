@@ -680,3 +680,8 @@ class NeuralPredictionEngine:
         a = checkpoints.get(label_a, {})
         b = checkpoints.get(label_b, {})
         return {k: (a.get(k), b.get(k)) for k in set(a) | set(b) if a.get(k) != b.get(k)}
+
+    def commands_not_in(self, other: list) -> list:
+        """Return known commands not present in the given list."""
+        other_set = set(other)
+        return [cmd for cmd in self._unigrams if cmd not in other_set]
