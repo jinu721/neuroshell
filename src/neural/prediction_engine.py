@@ -695,3 +695,10 @@ class NeuralPredictionEngine:
         if not self._unigrams:
             return 0.0
         return sum(len(cmd.split()) for cmd in self._unigrams) / len(self._unigrams)
+
+    def commands_updated_today(self) -> list:
+        """Return commands added to history in the last 24 hours."""
+        import time
+        cutoff = time.time() - 86400
+        return [e["command"] for e in self.command_history
+                if e.get("timestamp", 0) >= cutoff]
