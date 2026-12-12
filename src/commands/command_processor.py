@@ -625,3 +625,13 @@ class CommandProcessor:
         if not self.file_exists(path):
             return {"success": False, "output": "", "error": f"file not found: {path}"}
         return self.execute(command)
+
+    def run_until_success(self, command: str, max_tries: int = 5) -> dict:
+        """Retry command until it succeeds or max_tries is reached."""
+        import time as _t
+        for i in range(max_tries):
+            result = self.execute(command)
+            if result.get("success"):
+                return result
+            _t.sleep(2 ** i)
+        return result
