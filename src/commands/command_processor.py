@@ -613,3 +613,9 @@ class CommandProcessor:
         """Return list of running process names via ps command."""
         output = self.execute("ps -eo comm").get("output", "")
         return [l.strip() for l in output.splitlines()[1:] if l.strip()]
+
+    def run_once(self, command: str) -> dict:
+        """Run command only if it hasn't been run this session already."""
+        if command in self._session_history:
+            return {"success": True, "output": "[skipped: already ran]", "error": ""}
+        return self.execute(command)
