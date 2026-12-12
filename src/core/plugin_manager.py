@@ -497,3 +497,7 @@ class PluginManager:
     def run_startup_hooks(self) -> dict:
         """Run on_startup hook for all loaded plugins."""
         return self.run_all_hooks("startup")
+
+    def run_shutdown_hooks(self) -> dict:
+        """Run on_shutdown hook for all loaded plugins."""
+        return self.run_all_hooks("shutdown")
