@@ -517,3 +517,7 @@ class OllamaAgent:
     def add_error_context(self, error_msg: str) -> None:
         """Inject an error message as context for the AI to diagnose."""
         self.inject_system_note(f"[Error encountered]\n{error_msg}")
+
+    def request_no_code(self) -> None:
+        """Instruct the AI to avoid outputting code blocks."""
+        self.inject_system_note("Do not include code blocks in your response.")
