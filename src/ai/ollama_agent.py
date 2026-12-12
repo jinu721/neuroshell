@@ -501,3 +501,11 @@ class OllamaAgent:
     def set_output_language(self, language: str) -> None:
         """Set the language the AI should output code examples in."""
         self.inject_system_note(f"Output all code examples in {language}.")
+
+    def summarize_to_note(self, max_words: int = 100) -> str:
+        """Ask the model to summarize the conversation in max_words words."""
+        prompt = f"Summarize our conversation so far in under {max_words} words."
+        full = ""
+        for chunk in self.chat(prompt):
+            full += chunk
+        return full.strip()
