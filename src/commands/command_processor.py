@@ -619,3 +619,9 @@ class CommandProcessor:
         if command in self._session_history:
             return {"success": True, "output": "[skipped: already ran]", "error": ""}
         return self.execute(command)
+
+    def run_if_exists(self, path: str, command: str) -> dict:
+        """Run command only if the given file path exists."""
+        if not self.file_exists(path):
+            return {"success": False, "output": "", "error": f"file not found: {path}"}
+        return self.execute(command)
