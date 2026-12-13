@@ -712,3 +712,8 @@ class NeuralPredictionEngine:
         """Return commands that contain ALL keywords from the list."""
         return [cmd for cmd in self._unigrams
                 if all(kw in cmd for kw in keywords)]
+
+    def commands_match_any(self, keywords: list) -> list:
+        """Return commands containing ANY of the keywords."""
+        return [cmd for cmd in self._unigrams
+                if any(kw in cmd for kw in keywords)]
