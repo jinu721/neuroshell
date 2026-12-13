@@ -521,3 +521,7 @@ class OllamaAgent:
     def request_no_code(self) -> None:
         """Instruct the AI to avoid outputting code blocks."""
         self.inject_system_note("Do not include code blocks in your response.")
+
+    def set_tone(self, tone: str) -> None:
+        """Set the communication tone for AI responses."""
+        self.inject_system_note(f"Use a {tone} tone in all responses.")
