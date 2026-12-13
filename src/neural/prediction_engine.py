@@ -717,3 +717,8 @@ class NeuralPredictionEngine:
         """Return commands containing ANY of the keywords."""
         return [cmd for cmd in self._unigrams
                 if any(kw in cmd for kw in keywords)]
+
+    def clear_bigrams(self) -> None:
+        """Clear all bigram sequence data from the model."""
+        self._bigrams.clear()
+        self._cache.clear()
