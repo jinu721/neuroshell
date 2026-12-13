@@ -642,3 +642,12 @@ class ConfigLoader:
         """Return config value as a Python set."""
         val = self.get_list(key, list(default or []))
         return set(val)
+
+    def add_to_list(self, key: str, value) -> list:
+        """Append value to a list config entry, creating it if needed."""
+        current = self._config.get(key, [])
+        if not isinstance(current, list):
+            current = [current]
+        current.append(value)
+        self._config[key] = current
+        return current
