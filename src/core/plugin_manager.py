@@ -523,3 +523,14 @@ class PluginManager:
         Path(backup_dir).mkdir(parents=True, exist_ok=True)
         shutil.copy2(src, dst)
         return True
+
+    def install_plugin(self, source_path: str) -> bool:
+        """Copy a plugin file from source_path into the plugin directory."""
+        import shutil
+        from pathlib import Path
+        src = Path(source_path)
+        if not src.exists() or not src.suffix == ".py":
+            return False
+        self.ensure_plugin_dir()
+        shutil.copy2(src, self.plugin_dir / src.name)
+        return True
