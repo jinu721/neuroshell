@@ -637,3 +637,8 @@ class ConfigLoader:
         if isinstance(val, (list, tuple)):
             return tuple(val)
         return default
+
+    def get_set(self, key: str, default: set = None) -> set:
+        """Return config value as a Python set."""
+        val = self.get_list(key, list(default or []))
+        return set(val)
