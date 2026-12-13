@@ -702,3 +702,8 @@ class NeuralPredictionEngine:
         cutoff = time.time() - 86400
         return [e["command"] for e in self.command_history
                 if e.get("timestamp", 0) >= cutoff]
+
+    def hotkeys(self) -> dict:
+        """Return single-key shortcut mapping to common commands."""
+        return {str(i): cmd for i, cmd in
+                enumerate(self.top_commands(10), 1)}
