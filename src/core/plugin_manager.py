@@ -511,3 +511,15 @@ class PluginManager:
         """Return the source code of a plugin file as a string."""
         p = self.plugin_dir / f"{plugin_name}.py"
         return p.read_text() if p.exists() else ""
+
+    def backup_plugin(self, plugin_name: str, backup_dir: str) -> bool:
+        """Copy a plugin file to a backup directory."""
+        import shutil
+        from pathlib import Path
+        src = self.plugin_dir / f"{plugin_name}.py"
+        if not src.exists():
+            return False
+        dst = Path(backup_dir) / f"{plugin_name}.py.bak"
+        Path(backup_dir).mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src, dst)
+        return True
