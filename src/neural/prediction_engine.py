@@ -707,3 +707,8 @@ class NeuralPredictionEngine:
         """Return single-key shortcut mapping to common commands."""
         return {str(i): cmd for i, cmd in
                 enumerate(self.top_commands(10), 1)}
+
+    def commands_match_all(self, keywords: list) -> list:
+        """Return commands that contain ALL keywords from the list."""
+        return [cmd for cmd in self._unigrams
+                if all(kw in cmd for kw in keywords)]
