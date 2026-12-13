@@ -506,3 +506,8 @@ class PluginManager:
         """Return file size in bytes of a plugin's source file on disk."""
         p = self.plugin_dir / f"{plugin_name}.py"
         return p.stat().st_size if p.exists() else 0
+
+    def get_plugin_source(self, plugin_name: str) -> str:
+        """Return the source code of a plugin file as a string."""
+        p = self.plugin_dir / f"{plugin_name}.py"
+        return p.read_text() if p.exists() else ""
