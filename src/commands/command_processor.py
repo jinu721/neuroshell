@@ -639,3 +639,7 @@ class CommandProcessor:
     def get_username(self) -> str:
         """Return the current system username."""
         return self.execute("whoami").get("output", "").strip()
+
+    def get_hostname(self) -> str:
+        """Return the current machine hostname."""
+        return self.execute("hostname").get("output", "").strip()
