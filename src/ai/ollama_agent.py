@@ -525,3 +525,7 @@ class OllamaAgent:
     def set_tone(self, tone: str) -> None:
         """Set the communication tone for AI responses."""
         self.inject_system_note(f"Use a {tone} tone in all responses.")
+
+    def request_bullet_points(self) -> None:
+        """Instruct the AI to format responses as bullet point lists."""
+        self.inject_system_note("Format your responses as bullet point lists.")
