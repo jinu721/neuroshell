@@ -533,3 +533,8 @@ class OllamaAgent:
     def add_reference_doc(self, title: str, content: str) -> None:
         """Inject a reference document into the AI context."""
         self.inject_system_note(f"[Reference: {title}]\n{content}")
+
+    def set_expertise_level(self, level: str) -> None:
+        """Set the assumed expertise level of the user (beginner/expert)."""
+        self.inject_system_note(
+            f"The user is a {level}. Adjust explanation depth accordingly.")
