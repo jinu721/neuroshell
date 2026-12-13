@@ -529,3 +529,7 @@ class OllamaAgent:
     def request_bullet_points(self) -> None:
         """Instruct the AI to format responses as bullet point lists."""
         self.inject_system_note("Format your responses as bullet point lists.")
+
+    def add_reference_doc(self, title: str, content: str) -> None:
+        """Inject a reference document into the AI context."""
+        self.inject_system_note(f"[Reference: {title}]\n{content}")
