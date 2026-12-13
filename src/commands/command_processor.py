@@ -647,3 +647,7 @@ class CommandProcessor:
     def get_os_info(self) -> str:
         """Return OS version information."""
         return self.execute("uname -a").get("output", "").strip()
+
+    def get_disk_usage(self, path: str = ".") -> str:
+        """Return disk usage summary for a path."""
+        return self.execute(f"du -sh {path}").get("output", "").strip()
