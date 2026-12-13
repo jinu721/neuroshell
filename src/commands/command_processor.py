@@ -655,3 +655,7 @@ class CommandProcessor:
     def get_free_memory(self) -> str:
         """Return available system memory info."""
         return self.execute("vm_stat | head -5").get("output", "").strip()
+
+    def run_python(self, code: str) -> dict:
+        """Execute a Python one-liner and return the result."""
+        return self.execute(f"python3 -c {self.quote_arg(code)}")
