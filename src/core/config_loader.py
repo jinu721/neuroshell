@@ -630,3 +630,10 @@ class ConfigLoader:
         plen = len(prefix)
         return {k[plen:]: v for k, v in self._config.items()
                 if k.startswith(prefix)}
+
+    def get_tuple(self, key: str, default: tuple = ()) -> tuple:
+        """Return config value as a tuple (converts list if needed)."""
+        val = self._config.get(key, default)
+        if isinstance(val, (list, tuple)):
+            return tuple(val)
+        return default
