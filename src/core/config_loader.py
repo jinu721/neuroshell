@@ -624,3 +624,9 @@ class ConfigLoader:
         current = self.get_bool(key, False)
         self._config[key] = not current
         return not current
+
+    def apply_prefix(self, prefix: str) -> dict:
+        """Return config filtered and stripped of a key prefix."""
+        plen = len(prefix)
+        return {k[plen:]: v for k, v in self._config.items()
+                if k.startswith(prefix)}
