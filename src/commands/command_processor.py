@@ -651,3 +651,7 @@ class CommandProcessor:
     def get_disk_usage(self, path: str = ".") -> str:
         """Return disk usage summary for a path."""
         return self.execute(f"du -sh {path}").get("output", "").strip()
+
+    def get_free_memory(self) -> str:
+        """Return available system memory info."""
+        return self.execute("vm_stat | head -5").get("output", "").strip()
