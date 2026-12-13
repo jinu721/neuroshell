@@ -643,3 +643,7 @@ class CommandProcessor:
     def get_hostname(self) -> str:
         """Return the current machine hostname."""
         return self.execute("hostname").get("output", "").strip()
+
+    def get_os_info(self) -> str:
+        """Return OS version information."""
+        return self.execute("uname -a").get("output", "").strip()
