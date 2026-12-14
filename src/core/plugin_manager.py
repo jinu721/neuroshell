@@ -548,3 +548,7 @@ class PluginManager:
         """Return line count of a plugin's source file."""
         p = self.plugin_dir / f"{plugin_name}.py"
         return len(p.read_text().splitlines()) if p.exists() else 0
+
+    def list_on_disk(self) -> list:
+        """Return all plugin files found on disk whether loaded or not."""
+        return self.discover()
