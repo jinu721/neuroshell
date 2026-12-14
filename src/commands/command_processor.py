@@ -677,3 +677,12 @@ class CommandProcessor:
         import os
         d = os.path.expanduser(directory)
         return os.listdir(d) if os.path.isdir(d) else []
+
+    def make_dir(self, path: str) -> bool:
+        """Create directory (and parents) if it doesn't exist."""
+        import os
+        try:
+            os.makedirs(os.path.expanduser(path), exist_ok=True)
+            return True
+        except Exception:
+            return False
