@@ -695,3 +695,14 @@ class CommandProcessor:
             os.remove(p)
             return True
         return False
+
+    def copy_file(self, src: str, dst: str) -> bool:
+        """Copy a file from src to dst path."""
+        import shutil, os
+        src = os.path.expanduser(src)
+        dst = os.path.expanduser(dst)
+        try:
+            shutil.copy2(src, dst)
+            return True
+        except Exception:
+            return False
