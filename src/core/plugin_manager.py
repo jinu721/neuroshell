@@ -534,3 +534,12 @@ class PluginManager:
         self.ensure_plugin_dir()
         shutil.copy2(src, self.plugin_dir / src.name)
         return True
+
+    def uninstall_plugin(self, plugin_name: str) -> bool:
+        """Unload and delete a plugin's source file from disk."""
+        self.unload(plugin_name)
+        p = self.plugin_dir / f"{plugin_name}.py"
+        if p.exists():
+            p.unlink()
+            return True
+        return False
