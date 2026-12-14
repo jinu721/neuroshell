@@ -660,3 +660,8 @@ class ConfigLoader:
             self._config[key] = current
             return True
         return False
+
+    def get_callable(self, key: str, default=None):
+        """Return config value only if it's callable, else default."""
+        val = self._config.get(key, default)
+        return val if callable(val) else default
