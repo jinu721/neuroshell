@@ -542,3 +542,7 @@ class OllamaAgent:
     def request_examples(self) -> None:
         """Instruct the AI to include concrete examples in responses."""
         self.inject_system_note("Always include at least one concrete example in your response.")
+
+    def request_no_jargon(self) -> None:
+        """Instruct the AI to avoid technical jargon."""
+        self.inject_system_note("Avoid technical jargon. Use plain, simple language.")
