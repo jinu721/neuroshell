@@ -686,3 +686,12 @@ class CommandProcessor:
             return True
         except Exception:
             return False
+
+    def delete_file(self, path: str) -> bool:
+        """Delete a file if it exists; returns False if not found."""
+        import os
+        p = os.path.expanduser(path)
+        if os.path.isfile(p):
+            os.remove(p)
+            return True
+        return False
