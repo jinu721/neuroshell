@@ -665,3 +665,9 @@ class CommandProcessor:
         return self.execute(
             "ipconfig getifaddr en0 2>/dev/null || hostname -I 2>/dev/null | awk '{print $1}'"
         ).get("output", "").strip()
+
+    def file_size(self, path: str) -> int:
+        """Return file size in bytes, or -1 if file does not exist."""
+        import os
+        p = os.path.expanduser(path)
+        return os.path.getsize(p) if os.path.isfile(p) else -1
