@@ -550,3 +550,13 @@ class OllamaAgent:
     def add_code_context(self, language: str, code: str) -> None:
         """Inject a code snippet as context for the AI to reference."""
         self.inject_system_note(f"[Code context: {language}]\n```{language}\n{code}\n```")
+
+    def set_reply_length(self, length: str) -> None:
+        """Set expected reply length: short, medium, or detailed."""
+        hints = {
+            "short":    "Keep your response under 50 words.",
+            "medium":   "Keep your response under 200 words.",
+            "detailed": "Provide a thorough, detailed response.",
+        }
+        note = hints.get(length, f"Keep responses {length}.")
+        self.inject_system_note(note)
