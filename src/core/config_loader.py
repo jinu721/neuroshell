@@ -665,3 +665,10 @@ class ConfigLoader:
         """Return config value only if it's callable, else default."""
         val = self._config.get(key, default)
         return val if callable(val) else default
+
+    def apply_transform(self, key: str, fn) -> bool:
+        """Apply a function to transform a config value in-place."""
+        if key in self._config:
+            self._config[key] = fn(self._config[key])
+            return True
+        return False
