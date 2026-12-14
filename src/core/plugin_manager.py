@@ -552,3 +552,13 @@ class PluginManager:
     def list_on_disk(self) -> list:
         """Return all plugin files found on disk whether loaded or not."""
         return self.discover()
+
+    def is_outdated(self, plugin_name: str) -> bool:
+        """Return True if disk file is newer than when plugin was loaded."""
+        import time
+        p = self.plugin_dir / f"{plugin_name}.py"
+        if not p.exists() or plugin_name not in self.plugins:
+            return False
+        mod_time = p.stat().st_mtime
+        load_time = getattr(self.plugins[plugin_name], "_load_time", 0)
+        return mod_time > load_time
