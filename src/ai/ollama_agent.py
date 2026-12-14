@@ -538,3 +538,7 @@ class OllamaAgent:
         """Set the assumed expertise level of the user (beginner/expert)."""
         self.inject_system_note(
             f"The user is a {level}. Adjust explanation depth accordingly.")
+
+    def request_examples(self) -> None:
+        """Instruct the AI to include concrete examples in responses."""
+        self.inject_system_note("Always include at least one concrete example in your response.")
