@@ -740,3 +740,9 @@ class NeuralPredictionEngine:
         """Return all known curl/wget commands from history."""
         return [cmd for cmd in self._unigrams
                 if cmd.startswith("curl") or cmd.startswith("wget")]
+
+    def suggestions_as_dict(self, partial: str) -> dict:
+        """Return suggestions with their scores as a dict."""
+        result = self.predict_intent(partial)
+        suggestions = result.get("suggestions", [])
+        return {cmd: self.combined_score(cmd) for cmd in suggestions}
