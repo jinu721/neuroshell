@@ -671,3 +671,9 @@ class CommandProcessor:
         import os
         p = os.path.expanduser(path)
         return os.path.getsize(p) if os.path.isfile(p) else -1
+
+    def list_files(self, directory: str = ".") -> list:
+        """Return a list of files in the given directory."""
+        import os
+        d = os.path.expanduser(directory)
+        return os.listdir(d) if os.path.isdir(d) else []
