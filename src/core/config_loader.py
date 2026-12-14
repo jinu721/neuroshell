@@ -651,3 +651,12 @@ class ConfigLoader:
         current.append(value)
         self._config[key] = current
         return current
+
+    def remove_from_list(self, key: str, value) -> bool:
+        """Remove a value from a list config entry; returns False if not found."""
+        current = self._config.get(key, [])
+        if isinstance(current, list) and value in current:
+            current.remove(value)
+            self._config[key] = current
+            return True
+        return False
