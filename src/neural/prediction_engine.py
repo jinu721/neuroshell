@@ -726,3 +726,8 @@ class NeuralPredictionEngine:
     def commands_starting_with_npm(self) -> list:
         """Return all known npm commands from history."""
         return [cmd for cmd in self._unigrams if cmd.startswith("npm")]
+
+    def commands_starting_with_python(self) -> list:
+        """Return all known python commands from history."""
+        return [cmd for cmd in self._unigrams
+                if cmd.startswith("python") or cmd.startswith("py ")]
