@@ -659,3 +659,9 @@ class CommandProcessor:
     def run_python(self, code: str) -> dict:
         """Execute a Python one-liner and return the result."""
         return self.execute(f"python3 -c {self.quote_arg(code)}")
+
+    def get_ip_address(self) -> str:
+        """Return the primary local IP address."""
+        return self.execute(
+            "ipconfig getifaddr en0 2>/dev/null || hostname -I 2>/dev/null | awk '{print $1}'"
+        ).get("output", "").strip()
