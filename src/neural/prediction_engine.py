@@ -735,3 +735,8 @@ class NeuralPredictionEngine:
     def commands_starting_with_pip(self) -> list:
         """Return all known pip commands from history."""
         return [cmd for cmd in self._unigrams if cmd.startswith("pip")]
+
+    def commands_starting_with_curl(self) -> list:
+        """Return all known curl/wget commands from history."""
+        return [cmd for cmd in self._unigrams
+                if cmd.startswith("curl") or cmd.startswith("wget")]
