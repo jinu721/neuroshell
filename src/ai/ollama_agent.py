@@ -546,3 +546,7 @@ class OllamaAgent:
     def request_no_jargon(self) -> None:
         """Instruct the AI to avoid technical jargon."""
         self.inject_system_note("Avoid technical jargon. Use plain, simple language.")
+
+    def add_code_context(self, language: str, code: str) -> None:
+        """Inject a code snippet as context for the AI to reference."""
+        self.inject_system_note(f"[Code context: {language}]\n```{language}\n{code}\n```")
