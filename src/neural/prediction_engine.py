@@ -746,3 +746,8 @@ class NeuralPredictionEngine:
         result = self.predict_intent(partial)
         suggestions = result.get("suggestions", [])
         return {cmd: self.combined_score(cmd) for cmd in suggestions}
+
+    def commands_starting_with_ssh(self) -> list:
+        """Return all known SSH-related commands from history."""
+        return [cmd for cmd in self._unigrams
+                if cmd.startswith("ssh") or cmd.startswith("scp")]
