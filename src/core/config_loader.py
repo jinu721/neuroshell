@@ -672,3 +672,12 @@ class ConfigLoader:
             self._config[key] = fn(self._config[key])
             return True
         return False
+
+    def extend_list(self, key: str, values: list) -> list:
+        """Extend a list config entry with multiple values."""
+        current = self._config.get(key, [])
+        if not isinstance(current, list):
+            current = [current]
+        current.extend(values)
+        self._config[key] = current
+        return current
