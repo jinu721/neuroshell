@@ -685,3 +685,7 @@ class ConfigLoader:
     def snapshot_day_15(self) -> dict:
         """Return a config snapshot for day 15."""
         return self.to_dict()
+
+    def keys_day_15(self) -> list:
+        """Return config keys for day 15 batch."""
+        return self.keys()
