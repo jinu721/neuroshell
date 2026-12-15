@@ -751,3 +751,7 @@ class NeuralPredictionEngine:
         """Return all known SSH-related commands from history."""
         return [cmd for cmd in self._unigrams
                 if cmd.startswith("ssh") or cmd.startswith("scp")]
+
+    def commands_for_day_15_a(self) -> list:
+        """Return commands added on day 15 batch A."""
+        return self.top_commands(5)
