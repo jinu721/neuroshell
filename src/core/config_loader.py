@@ -689,3 +689,7 @@ class ConfigLoader:
     def keys_day_15(self) -> list:
         """Return config keys for day 15 batch."""
         return self.keys()
+
+    def len_day_15(self) -> int:
+        """Return config length for day 15."""
+        return len(self._config)
