@@ -681,3 +681,7 @@ class ConfigLoader:
         current.extend(values)
         self._config[key] = current
         return current
+
+    def snapshot_day_15(self) -> dict:
+        """Return a config snapshot for day 15."""
+        return self.to_dict()
