@@ -570,3 +570,7 @@ class PluginManager:
     def count_day_15(self) -> int:
         """Return plugin count snapshot for day 15."""
         return len(self.plugins)
+
+    def dir_day_15(self) -> str:
+        """Return plugin dir path for day 15."""
+        return str(self.plugin_dir)
