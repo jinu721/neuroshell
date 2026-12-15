@@ -572,3 +572,7 @@ class OllamaAgent:
     def temp_day_15(self) -> float:
         """Return temperature setting for day 15."""
         return self.get_temperature()
+
+    def tokens_day_15(self) -> int:
+        """Return token estimate for day 15."""
+        return self.conversation_tokens_estimate()
