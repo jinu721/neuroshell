@@ -706,3 +706,7 @@ class CommandProcessor:
             return True
         except Exception:
             return False
+
+    def status_day_15(self) -> dict:
+        """Return execution status snapshot for day 15."""
+        return self.execution_stats()
