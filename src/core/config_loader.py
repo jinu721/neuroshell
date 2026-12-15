@@ -693,3 +693,7 @@ class ConfigLoader:
     def len_day_15(self) -> int:
         """Return config length for day 15."""
         return len(self._config)
+
+    def bool_day_15(self) -> dict:
+        """Return boolean config entries for day 15."""
+        return self.get_all_bools()
