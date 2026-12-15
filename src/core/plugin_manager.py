@@ -562,3 +562,7 @@ class PluginManager:
         mod_time = p.stat().st_mtime
         load_time = getattr(self.plugins[plugin_name], "_load_time", 0)
         return mod_time > load_time
+
+    def loaded_day_15(self) -> list:
+        """Return loaded plugin names for day 15 batch."""
+        return self.list_loaded()
