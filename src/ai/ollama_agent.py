@@ -560,3 +560,7 @@ class OllamaAgent:
         }
         note = hints.get(length, f"Keep responses {length}.")
         self.inject_system_note(note)
+
+    def model_day_15(self) -> str:
+        """Return active model name for day 15 batch."""
+        return self.get_model()
