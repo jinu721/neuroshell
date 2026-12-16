@@ -779,3 +779,7 @@ class NeuralPredictionEngine:
     def cache_day_16(self) -> int:
         """Return cache size for day 16."""
         return len(self._cache)
+
+    def accuracy_day_16(self) -> float:
+        """Return prediction accuracy for day 16."""
+        return self.prediction_accuracy
