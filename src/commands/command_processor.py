@@ -722,3 +722,7 @@ class CommandProcessor:
     def alias_day_15(self) -> dict:
         """Return alias registry for day 15."""
         return self.list_aliases()
+
+    def status_day_16(self) -> dict:
+        """Return execution status snapshot for day 16."""
+        return self.execution_stats()
