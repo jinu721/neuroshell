@@ -594,3 +594,7 @@ class PluginManager:
     def exists_day_16(self) -> bool:
         """Return plugin dir existence for day 16."""
         return self.plugin_dir_exists()
+
+    def loaded_day_17(self) -> list:
+        """Return loaded plugin names for day 17 batch."""
+        return self.list_loaded()
