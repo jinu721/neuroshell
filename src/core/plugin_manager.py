@@ -598,3 +598,7 @@ class PluginManager:
     def loaded_day_17(self) -> list:
         """Return loaded plugin names for day 17 batch."""
         return self.list_loaded()
+
+    def count_day_17(self) -> int:
+        """Return plugin count snapshot for day 17."""
+        return len(self.plugins)
