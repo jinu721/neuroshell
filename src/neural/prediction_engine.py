@@ -787,3 +787,7 @@ class NeuralPredictionEngine:
     def commands_for_day_17_a(self) -> list:
         """Return commands added on day 17 batch A."""
         return self.top_commands(5)
+
+    def commands_for_day_17_b(self) -> int:
+        """Return vocabulary size metric for day 17 batch B."""
+        return self.vocabulary_size()
