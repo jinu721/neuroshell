@@ -616,3 +616,7 @@ class OllamaAgent:
     def msgs_day_18(self) -> int:
         """Return message count snapshot for day 18."""
         return self.message_count()
+
+    def temp_day_18(self) -> float:
+        """Return temperature setting for day 18."""
+        return self.get_temperature()
