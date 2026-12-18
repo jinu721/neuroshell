@@ -758,3 +758,7 @@ class CommandProcessor:
     def status_day_18(self) -> dict:
         """Return execution status snapshot for day 18."""
         return self.execution_stats()
+
+    def history_day_18(self) -> list:
+        """Return recent history snapshot for day 18."""
+        return self.get_history(10)
