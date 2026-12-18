@@ -766,3 +766,7 @@ class CommandProcessor:
     def timeout_day_18(self) -> int:
         """Return current timeout setting for day 18."""
         return self.DEFAULT_TIMEOUT
+
+    def alias_day_18(self) -> dict:
+        """Return alias registry for day 18."""
+        return self.list_aliases()
