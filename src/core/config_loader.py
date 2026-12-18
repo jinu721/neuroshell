@@ -729,3 +729,7 @@ class ConfigLoader:
     def bool_day_17(self) -> dict:
         """Return boolean config entries for day 17."""
         return self.get_all_bools()
+
+    def snapshot_day_18(self) -> dict:
+        """Return a config snapshot for day 18."""
+        return self.to_dict()
