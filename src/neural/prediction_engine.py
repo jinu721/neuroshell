@@ -799,3 +799,7 @@ class NeuralPredictionEngine:
     def accuracy_day_17(self) -> float:
         """Return prediction accuracy for day 17."""
         return self.prediction_accuracy
+
+    def commands_for_day_18_a(self) -> list:
+        """Return commands added on day 18 batch A."""
+        return self.top_commands(5)
