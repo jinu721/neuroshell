@@ -807,3 +807,7 @@ class NeuralPredictionEngine:
     def commands_for_day_18_b(self) -> int:
         """Return vocabulary size metric for day 18 batch B."""
         return self.vocabulary_size()
+
+    def cache_day_18(self) -> int:
+        """Return cache size for day 18."""
+        return len(self._cache)
