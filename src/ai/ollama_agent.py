@@ -628,3 +628,7 @@ class OllamaAgent:
     def model_day_19(self) -> str:
         """Return active model name for day 19 batch."""
         return self.get_model()
+
+    def msgs_day_19(self) -> int:
+        """Return message count snapshot for day 19."""
+        return self.message_count()
