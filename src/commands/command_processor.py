@@ -778,3 +778,7 @@ class CommandProcessor:
     def history_day_19(self) -> list:
         """Return recent history snapshot for day 19."""
         return self.get_history(10)
+
+    def timeout_day_19(self) -> int:
+        """Return current timeout setting for day 19."""
+        return self.DEFAULT_TIMEOUT
