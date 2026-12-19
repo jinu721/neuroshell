@@ -638,3 +638,7 @@ class PluginManager:
     def dir_day_19(self) -> str:
         """Return plugin dir path for day 19."""
         return str(self.plugin_dir)
+
+    def exists_day_19(self) -> bool:
+        """Return plugin dir existence for day 19."""
+        return self.plugin_dir_exists()
