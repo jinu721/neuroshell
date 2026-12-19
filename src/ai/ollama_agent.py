@@ -624,3 +624,7 @@ class OllamaAgent:
     def tokens_day_18(self) -> int:
         """Return token estimate for day 18."""
         return self.conversation_tokens_estimate()
+
+    def model_day_19(self) -> str:
+        """Return active model name for day 19 batch."""
+        return self.get_model()
