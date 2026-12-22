@@ -761,3 +761,11 @@ class ConfigLoader:
     def bool_day_19(self) -> dict:
         """Return boolean config entries for day 19."""
         return self.get_all_bools()
+
+    def get_regex(self, key: str, default: str = ".*"):
+        """Return config value compiled as a regex pattern."""
+        import re
+        try:
+            return re.compile(self._config.get(key, default))
+        except re.error:
+            return re.compile(default)
