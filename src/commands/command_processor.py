@@ -796,3 +796,14 @@ class CommandProcessor:
                 return f.read()
         except Exception as e:
             return f"error: {e}"
+
+    def write_file_content(self, path: str, content: str) -> bool:
+        """Write text content to a file, creating it if needed."""
+        import os
+        p = os.path.expanduser(path)
+        try:
+            with open(p, "w") as f:
+                f.write(content)
+            return True
+        except Exception:
+            return False
