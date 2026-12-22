@@ -777,3 +777,7 @@ class ConfigLoader:
         if isinstance(val, str) and re.match(r'^#[0-9a-fA-F]{3,6}$', val):
             return val
         return default
+
+    def get_port(self, key: str, default: int = 8080) -> int:
+        """Return config port number, clamped to valid range 1-65535."""
+        return max(1, min(65535, self.get_int(key, default)))
