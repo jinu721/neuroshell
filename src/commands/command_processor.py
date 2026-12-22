@@ -828,3 +828,9 @@ class CommandProcessor:
         """Return the current Python version string."""
         import sys
         return f"{sys.version_info.major}.{sys.version_info.minor}.{sys.version_info.micro}"
+
+    def get_shell_name(self) -> str:
+        """Return the name of the current shell (bash, zsh, fish, etc.)."""
+        import os
+        shell = os.environ.get("SHELL", "")
+        return shell.split("/")[-1] if shell else "unknown"
