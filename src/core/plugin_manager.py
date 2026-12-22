@@ -642,3 +642,7 @@ class PluginManager:
     def exists_day_19(self) -> bool:
         """Return plugin dir existence for day 19."""
         return self.plugin_dir_exists()
+
+    def reload_all(self) -> dict:
+        """Reload every currently loaded plugin from disk."""
+        return {name: self.reload(name) for name in list(self.plugins.keys())}
