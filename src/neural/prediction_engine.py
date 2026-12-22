@@ -836,3 +836,18 @@ class NeuralPredictionEngine:
         """Return all known make/cmake commands from history."""
         return [cmd for cmd in self._unigrams
                 if cmd.startswith("make") or cmd.startswith("cmake")]
+
+    def frequency_histogram(self, buckets: int = 5) -> dict:
+        """Return command frequency distribution bucketed into ranges."""
+        if not self._unigrams:
+            return {}
+        vals = sorted(self._unigrams.values())
+        max_v = vals[-1]
+        size = max(1, max_v // buckets)
+        hist = {}
+        for i in range(buckets):
+            lo = i * size
+            hi = (i + 1) * size if i < buckets - 1 else max_v + 1
+            label = f"{lo}-{hi-1}"
+            hist[label] = sum(1 for v in vals if lo <= v < hi)
+        return hist
