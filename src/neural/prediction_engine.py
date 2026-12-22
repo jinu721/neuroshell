@@ -865,3 +865,7 @@ class NeuralPredictionEngine:
             return len(to_remove)
         except re.error:
             return 0
+
+    def commands_starting_with_brew(self) -> list:
+        """Return all known Homebrew commands from history."""
+        return [cmd for cmd in self._unigrams if cmd.startswith("brew")]
