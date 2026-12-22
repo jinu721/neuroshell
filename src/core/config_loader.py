@@ -785,3 +785,11 @@ class ConfigLoader:
     def get_timeout(self, key: str, default: int = 30) -> int:
         """Return config timeout in seconds, minimum 1."""
         return max(1, self.get_int(key, default))
+
+    def describe(self) -> str:
+        """Return a human-readable description of the config state."""
+        return (
+            f"ConfigLoader: {len(self._config)} keys loaded "
+            f"from {self.config_path} "
+            f"[{', '.join(list(self._config.keys())[:5])}{'...' if len(self._config) > 5 else ''}]"
+        )
