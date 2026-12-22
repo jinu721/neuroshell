@@ -781,3 +781,7 @@ class ConfigLoader:
     def get_port(self, key: str, default: int = 8080) -> int:
         """Return config port number, clamped to valid range 1-65535."""
         return max(1, min(65535, self.get_int(key, default)))
+
+    def get_timeout(self, key: str, default: int = 30) -> int:
+        """Return config timeout in seconds, minimum 1."""
+        return max(1, self.get_int(key, default))
