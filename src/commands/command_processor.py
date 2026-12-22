@@ -807,3 +807,14 @@ class CommandProcessor:
             return True
         except Exception:
             return False
+
+    def append_to_file(self, path: str, content: str) -> bool:
+        """Append text content to an existing file."""
+        import os
+        p = os.path.expanduser(path)
+        try:
+            with open(p, "a") as f:
+                f.write(content)
+            return True
+        except Exception:
+            return False
