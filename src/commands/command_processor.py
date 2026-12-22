@@ -818,3 +818,8 @@ class CommandProcessor:
             return True
         except Exception:
             return False
+
+    def get_cpu_count(self) -> int:
+        """Return the number of CPU cores available."""
+        import os
+        return os.cpu_count() or 1
