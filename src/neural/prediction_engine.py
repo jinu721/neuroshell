@@ -831,3 +831,8 @@ class NeuralPredictionEngine:
     def accuracy_day_19(self) -> float:
         """Return prediction accuracy for day 19."""
         return self.prediction_accuracy
+
+    def commands_starting_with_make(self) -> list:
+        """Return all known make/cmake commands from history."""
+        return [cmd for cmd in self._unigrams
+                if cmd.startswith("make") or cmd.startswith("cmake")]
