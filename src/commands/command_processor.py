@@ -823,3 +823,8 @@ class CommandProcessor:
         """Return the number of CPU cores available."""
         import os
         return os.cpu_count() or 1
+
+    def get_python_version(self) -> str:
+        """Return the current Python version string."""
+        import sys
+        return f"{sys.version_info.major}.{sys.version_info.minor}.{sys.version_info.micro}"
