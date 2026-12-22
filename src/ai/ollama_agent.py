@@ -644,3 +644,8 @@ class OllamaAgent:
     def request_table_format(self) -> None:
         """Instruct the AI to present structured data as markdown tables."""
         self.inject_system_note("Present any structured or comparative data as a markdown table.")
+
+    def set_project_context(self, project_name: str, description: str) -> None:
+        """Tell the AI about the project it's assisting with."""
+        self.inject_system_note(
+            f"You are assisting with the project: {project_name}.\n{description}")
