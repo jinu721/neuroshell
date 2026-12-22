@@ -878,3 +878,8 @@ class NeuralPredictionEngine:
     def top_commands_by_recency(self, n: int = 10) -> list:
         """Return top n commands weighted more heavily by recent usage."""
         return self.rank_by_recency(self.top_commands(n * 2))[:n]
+
+    def commands_starting_with_ls(self) -> list:
+        """Return all known ls/ll/la commands from history."""
+        return [cmd for cmd in self._unigrams
+                if cmd.startswith("ls") or cmd in ("ll", "la")]
