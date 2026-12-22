@@ -769,3 +769,11 @@ class ConfigLoader:
             return re.compile(self._config.get(key, default))
         except re.error:
             return re.compile(default)
+
+    def get_color(self, key: str, default: str = "#ffffff") -> str:
+        """Return config color string, validating hex format."""
+        import re
+        val = self._config.get(key, default)
+        if isinstance(val, str) and re.match(r'^#[0-9a-fA-F]{3,6}$', val):
+            return val
+        return default
