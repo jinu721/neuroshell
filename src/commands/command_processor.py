@@ -786,3 +786,13 @@ class CommandProcessor:
     def alias_day_19(self) -> dict:
         """Return alias registry for day 19."""
         return self.list_aliases()
+
+    def read_file_content(self, path: str) -> str:
+        """Read and return the text content of a file."""
+        import os
+        p = os.path.expanduser(path)
+        try:
+            with open(p, "r", errors="replace") as f:
+                return f.read()
+        except Exception as e:
+            return f"error: {e}"
