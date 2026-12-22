@@ -874,3 +874,7 @@ class NeuralPredictionEngine:
         """Return all known grep/ripgrep commands from history."""
         return [cmd for cmd in self._unigrams
                 if cmd.startswith("grep") or cmd.startswith("rg ")]
+
+    def top_commands_by_recency(self, n: int = 10) -> list:
+        """Return top n commands weighted more heavily by recent usage."""
+        return self.rank_by_recency(self.top_commands(n * 2))[:n]
