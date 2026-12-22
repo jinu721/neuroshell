@@ -640,3 +640,7 @@ class OllamaAgent:
     def tokens_day_19(self) -> int:
         """Return token estimate for day 19."""
         return self.conversation_tokens_estimate()
+
+    def request_table_format(self) -> None:
+        """Instruct the AI to present structured data as markdown tables."""
+        self.inject_system_note("Present any structured or comparative data as a markdown table.")
