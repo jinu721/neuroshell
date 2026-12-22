@@ -653,3 +653,8 @@ class OllamaAgent:
     def request_no_repetition(self) -> None:
         """Instruct the AI not to repeat information already stated."""
         self.inject_system_note("Do not repeat information already mentioned in this conversation.")
+
+    def add_glossary(self, terms: dict) -> None:
+        """Inject a glossary of terms for the AI to use consistently."""
+        lines = "\n".join(f"- {k}: {v}" for k, v in terms.items())
+        self.inject_system_note(f"[Glossary — use these definitions consistently]\n{lines}")
