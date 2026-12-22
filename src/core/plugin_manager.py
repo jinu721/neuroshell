@@ -651,3 +651,8 @@ class PluginManager:
         """Return __requires__ list from a plugin if defined."""
         mod = self.plugins.get(plugin_name)
         return getattr(mod, "__requires__", []) if mod else []
+
+    def check_dependencies(self, plugin_name: str) -> dict:
+        """Check if all declared plugin dependencies are loaded."""
+        deps = self.plugin_dependencies(plugin_name)
+        return {dep: dep in self.plugins for dep in deps}
