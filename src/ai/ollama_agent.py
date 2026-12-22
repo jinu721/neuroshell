@@ -649,3 +649,7 @@ class OllamaAgent:
         """Tell the AI about the project it's assisting with."""
         self.inject_system_note(
             f"You are assisting with the project: {project_name}.\n{description}")
+
+    def request_no_repetition(self) -> None:
+        """Instruct the AI not to repeat information already stated."""
+        self.inject_system_note("Do not repeat information already mentioned in this conversation.")
