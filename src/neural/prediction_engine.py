@@ -869,3 +869,8 @@ class NeuralPredictionEngine:
     def commands_starting_with_brew(self) -> list:
         """Return all known Homebrew commands from history."""
         return [cmd for cmd in self._unigrams if cmd.startswith("brew")]
+
+    def commands_starting_with_grep(self) -> list:
+        """Return all known grep/ripgrep commands from history."""
+        return [cmd for cmd in self._unigrams
+                if cmd.startswith("grep") or cmd.startswith("rg ")]
