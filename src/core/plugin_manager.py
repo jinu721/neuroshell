@@ -646,3 +646,8 @@ class PluginManager:
     def reload_all(self) -> dict:
         """Reload every currently loaded plugin from disk."""
         return {name: self.reload(name) for name in list(self.plugins.keys())}
+
+    def plugin_dependencies(self, plugin_name: str) -> list:
+        """Return __requires__ list from a plugin if defined."""
+        mod = self.plugins.get(plugin_name)
+        return getattr(mod, "__requires__", []) if mod else []
