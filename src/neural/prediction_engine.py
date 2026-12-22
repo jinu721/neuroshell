@@ -851,3 +851,17 @@ class NeuralPredictionEngine:
             label = f"{lo}-{hi-1}"
             hist[label] = sum(1 for v in vals if lo <= v < hi)
         return hist
+
+    def remove_commands_matching(self, pattern: str) -> int:
+        """Remove all commands matching a regex pattern from the model."""
+        import re
+        try:
+            rx = re.compile(pattern)
+            to_remove = [cmd for cmd in self._unigrams if rx.search(cmd)]
+            for cmd in to_remove:
+                del self._unigrams[cmd]
+                self._bigrams.pop(cmd, None)
+            self._cache.clear()
+            return len(to_remove)
+        except re.error:
+            return 0
